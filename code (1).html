@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Misi Potret Satwa Nusantara: Ekspedisi IPAS</title>
+  <style>
+    :root {
+      --forest: #2e7d32;
+      --forest-dark: #1b5e20;
+      --savana: #f9a825;
+      --swamp: #00838f;
+      --accent: #ef6c00;
+      --text-dark: #1f2933;
+      --text-muted: #52606d;
+      --card-bg: #ffffff;
+      --radius: 16px;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e8f5e9 0%, #fff8e1 50%, #e0f7fa 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 980px;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      min-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      border: 3px solid #cbd5e1;
+    }
+
+    .top-bar {
+      background: var(--forest-dark);
+      color: #fff;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .top-bar h1 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .top-stats {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+
+    .screen {
+      display: none;
+      padding: 18px;
+      flex: 1;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .screen.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 { font-size: 1.4rem; color: var(--forest-dark); text-align: center; }
+    h3 { font-size: 1.1rem; color: var(--text-dark); }
+    p { line-height: 1.5; color: var(--text-muted); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 20px;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
+    }
+    .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18); }
+    .btn-primary { background: var(--forest); color: #fff; }
+    .btn-primary:hover { background: #256628; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #d85f00; }
+    .btn-secondary { background: #e2e8f0; color: var(--text-dark); }
+    .btn-outline { background: transparent; border: 2px solid var(--forest); color: var(--forest); box-shadow: none; }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(180deg, #e8f5e9 0%, #c8e6c9 100%);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      border: 2px solid #a5d6a7;
+    }
+    .hero-title { font-size: 1.65rem; color: var(--forest-dark); margin-bottom: 4px; }
+    .hero-subtitle { font-size: 0.98rem; font-weight: 600; color: var(--forest); }
+
+    .identity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      background: #f8fafc;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      font-size: 0.92rem;
+    }
+
+    .goal-box {
+      background: #fff8e1;
+      border-left: 5px solid var(--savana);
+      padding: 12px 16px;
+      border-radius: 10px;
+    }
+    .goal-box ul { margin-left: 20px; margin-top: 6px; line-height: 1.5; }
+
+    .form-card {
+      max-width: 480px;
+      margin: 0 auto;
+      width: 100%;
+      background: #f8fafc;
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .form-group label { display: block; font-weight: 700; margin-bottom: 6px; }
+    .form-group input[type="text"] {
+      width: 100%;
+      padding: 11px 13px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+
+    .color-picker { display: flex; gap: 10px; flex-wrap: wrap; }
+    .color-option {
+      width: 40px; height: 40px; border-radius: 50%; border: 3px solid transparent; cursor: pointer;
+    }
+    .color-option.selected { border-color: #0f172a; transform: scale(1.1); }
+
+    .instructions-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .step-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; }
+    .step-num {
+      display: inline-block; background: var(--forest-dark); color: #fff;
+      width: 26px; height: 26px; border-radius: 50%; text-align: center;
+      line-height: 26px; font-weight: 700; margin-bottom: 6px;
+    }
+
+    /* Arena */
+    .arena-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .terrain-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 900px;
+      background: #f1f5f9;
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .canvas-container {
+      width: 100%;
+      max-width: 900px;
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 3px solid #1e293b;
+      background: #a5d6a7;
+    }
+
+    #gameCanvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .dpad-container {
+      display: grid;
+      grid-template-columns: repeat(3, 58px);
+      grid-template-rows: repeat(2, 50px);
+      gap: 6px;
+      justify-content: center;
+      user-select: none;
+    }
+    .dpad-btn {
+      background: var(--forest-dark);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.25rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 0 #0d3b10;
+      touch-action: manipulation;
+    }
+    .dpad-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #0d3b10; }
+    .dpad-up { grid-column: 2; grid-row: 1; }
+    .dpad-left { grid-column: 1; grid-row: 2; }
+    .dpad-down { grid-column: 2; grid-row: 2; }
+    .dpad-right { grid-column: 3; grid-row: 2; }
+
+    /* Quiz */
+    .quiz-card {
+      max-width: 680px; margin: 0 auto; width: 100%; background: #f8fafc;
+      border: 2px solid #cbd5e1; border-radius: 14px; padding: 18px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .quiz-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px; font-size: 0.88rem; font-weight: 700;
+    }
+    .badge { padding: 4px 12px; border-radius: 99px; color: #fff; font-size: 0.82rem; }
+    .badge-hutan { background: var(--forest); }
+    .badge-savana { background: var(--savana); color: #3e2723; }
+    .badge-rawa { background: var(--swamp); }
+    .timer-pill { background: #fee2e2; color: #991b1b; padding: 4px 12px; border-radius: 99px; }
+    .quiz-question { font-size: 1.12rem; font-weight: 700; line-height: 1.5; }
+    .options-list { display: flex; flex-direction: column; gap: 9px; }
+    .option-btn {
+      width: 100%; text-align: left; padding: 12px 15px; border: 2px solid #cbd5e1;
+      background: #fff; border-radius: 12px; font-size: 0.98rem; font-weight: 600;
+      cursor: pointer;
+    }
+    .option-btn:hover { border-color: var(--forest); background: #e8f5e9; }
+    .short-input-wrap { display: flex; gap: 10px; flex-wrap: wrap; }
+    .short-input-wrap input {
+      flex: 1; min-width: 190px; padding: 11px 13px; border: 2px solid #cbd5e1;
+      border-radius: 10px; font-size: 1rem;
+    }
+
+    /* Feedback */
+    .feedback-box {
+      max-width: 620px; margin: 10px auto; width: 100%; padding: 20px;
+      border-radius: 14px; text-align: center; display: flex; flex-direction: column; gap: 10px;
+    }
+    .feedback-correct { background: #e8f5e9; border: 2px solid var(--forest); }
+    .feedback-wrong { background: #fff3e0; border: 2px solid var(--accent); }
+
+    /* Portrait */
+    .portrait-card {
+      max-width: 560px; margin: 0 auto; width: 100%; background: #fff;
+      border: 3px solid var(--forest); border-radius: 16px; padding: 16px;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
+    }
+    .portrait-canvas-wrap {
+      width: 100%; border-radius: 12px; overflow: hidden; background: #e2e8f0;
+      border: 2px solid #cbd5e1; display: flex; justify-content: center;
+    }
+    .portrait-canvas-wrap canvas { width: 100%; max-width: 480px; height: auto; display: block; }
+    .info-row { background: #f8fafc; padding: 9px 12px; border-radius: 10px; font-size: 0.93rem; line-height: 1.5; }
+
+    /* Album */
+    .album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+    .album-item {
+      border: 2px solid #cbd5e1; border-radius: 12px; padding: 10px; background: #f8fafc;
+      display: flex; flex-direction: column; gap: 6px; text-align: center;
+    }
+    .album-item.unlocked { border-color: var(--forest); background: #fff; cursor: pointer; }
+    .album-item.locked { opacity: 0.72; }
+    .album-thumb {
+      width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; background: #e2e8f0;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .album-thumb canvas { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Podium & Rank Board */
+    .room-filter-bar {
+      display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 0.9rem; font-weight: 600;
+    }
+    .room-filter-bar input {
+      padding: 6px 10px; border: 2px solid #cbd5e1; border-radius: 8px; width: 120px; text-transform: uppercase;
+    }
+    .podium-wrap {
+      display: flex; justify-content: center; align-items: flex-end; gap: 12px; margin: 10px 0; flex-wrap: wrap;
+    }
+    .podium-step {
+      width: 135px; border-radius: 12px 12px 0 0; padding: 12px 8px; text-align: center;
+      font-weight: 700; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;
+    }
+    .podium-1 { background: #ffd54f; min-height: 145px; border: 2px solid #f59e0b; }
+    .podium-2 { background: #e2e8f0; min-height: 115px; border: 2px solid #94a3b8; }
+    .podium-3 { background: #ffcc80; min-height: 95px; border: 2px solid #ea580c; }
+
+    .leaderboard-table { width: 100%; max-width: 640px; margin: 0 auto; border-collapse: collapse; font-size: 0.94rem; }
+    .leaderboard-table th, .leaderboard-table td { padding: 9px 12px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    .leaderboard-table th { background: var(--forest-dark); color: #fff; }
+
+    .status-note {
+      text-align: center; font-size: 0.85rem; color: #0f766e; font-weight: 600;
+    }
+
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-box {
+      background: #fff; border-radius: 14px; padding: 18px; max-width: 560px;
+      width: 100%; max-height: 85vh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <header class="top-bar">
+    <h1>Misi Potret Satwa Nusantara: Ekspedisi IPAS</h1>
+    <div class="top-stats" id="topStats" style="display:none;">
+      <span class="stat-pill" id="hudPlayer">Penjelajah</span>
+      <span class="stat-pill" id="hudRoom" style="display:none;">Ruang: -</span>
+      <span class="stat-pill" id="hudScore">Skor: 0</span>
+      <span class="stat-pill" id="hudProgress">0/10</span>
+    </div>
+  </header>
+
+  <!-- 1. Halaman Awal -->
+  <section id="screen-home" class="screen active">
+    <div class="hero-banner">
+      <div class="hero-title">Misi Potret Satwa Nusantara: Ekspedisi IPAS</div>
+      <div class="hero-subtitle">Jelajahi Hutan, Sungai, Savana, dan Rawa Nusantara — Main Bersama Tanpa Login!</div>
+    </div>
+
+    <div class="identity-grid">
+      <div><strong>Nama Pembuat:</strong> [ISI NAMA LENGKAP]</div>
+      <div><strong>NIM:</strong> [ISI NIM]</div>
+      <div><strong>Program Studi:</strong> [ISI PRODI: PGMI / MPI]</div>
+      <div><strong>Sasaran:</strong> Kelas VI MI</div>
+      <div><strong>Mata Pelajaran:</strong> IPAS</div>
+      <div><strong>Acuan:</strong> Buku IPAS SD/MI Kelas VI Edisi Revisi (Kemendikdasmen)</div>
+    </div>
+
+    <div class="goal-box">
+      <strong>Tujuan Pembelajaran:</strong>
+      <ul>
+        <li>Mengenal organ pencernaan dan memahami pentingnya gizi seimbang.</li>
+        <li>Mengenal organ pernapasan dan cara menjaga kesehatannya.</li>
+        <li>Mengenal tokoh serta perjuangan pahlawan nasional Indonesia.</li>
+      </ul>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="goToScreen('screen-name')">Mulai Ekspedisi</button>
+      <button class="btn btn-secondary" onclick="goToLeaderboard()">Lihat Rank Board Online</button>
+      <button class="btn btn-outline" onclick="openTeacherModal()">Mode Guru (Foto Lokal)</button>
+    </div>
+  </section>
+
+  <!-- 2. Isi Nama & Pilih Pion -->
+  <section id="screen-name" class="screen">
+    <h2>Siapkan Penjelajahmu</h2>
+    <div class="form-card">
+      <div class="form-group">
+        <label for="playerNameInput">Nama Panggilan (Tanpa Login)</label>
+        <input type="text" id="playerNameInput" maxlength="20" placeholder="Contoh: Aisyah atau Rafi" />
+      </div>
+
+      <div class="form-group">
+        <label>Pilih Warna Pion / Kendaraan Ekspedisi</label>
+        <div class="color-picker" id="colorPicker">
+          <button type="button" class="color-option selected" data-color="#e53935" style="background:#e53935;"></button>
+          <button type="button" class="color-option" data-color="#1e88e5" style="background:#1e88e5;"></button>
+          <button type="button" class="color-option" data-color="#43a047" style="background:#43a047;"></button>
+          <button type="button" class="color-option" data-color="#fb8c00" style="background:#fb8c00;"></button>
+          <button type="button" class="color-option" data-color="#8e24aa" style="background:#8e24aa;"></button>
+          <button type="button" class="color-option" data-color="#00897b" style="background:#00897b;"></button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="roomCodeInput">Kode Ruang Kelas (Samakan sekelas agar Rank Board gabung!)</label>
+        <input type="text" id="roomCodeInput" maxlength="12" placeholder="Contoh: VI-A (kosongkan = UMUM)" />
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="goToScreen('screen-home')">Kembali</button>
+        <button class="btn btn-primary" onclick="savePlayerAndContinue()">Lanjut ke Petunjuk</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Petunjuk -->
+  <section id="screen-instructions" class="screen">
+    <h2>Petunjuk Bermain</h2>
+    <div class="instructions-list">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Peta Luas &amp; Medan</h3>
+        <p>Gunakan <strong>Panah / WASD</strong> (laptop) atau <strong>D-Pad</strong> (HP). Lewati <strong>jembatan kayu</strong> di atas sungai dan gunakan <strong>titian kayu</strong> di rawa agar tidak melambat di lumpur!</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>10 Titik Potret</h3>
+        <p>Ikuti penanda kamera pada minimap di pojok kanan atas untuk menemukan seluruh 10 satwa Nusantara.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Jawab Cepat &amp; Tepat</h3>
+        <p>Setiap soal IPAS bernilai <strong>100 poin + bonus kecepatan</strong>. Jika belum tepat, kamu bisa mencoba lagi setelah 5 detik.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <h3>Rank Board Online</h3>
+        <p>Skor otomatis terkirim ke <strong>Rank Board online bersama</strong> sesuai Kode Ruang tanpa login!</p>
+      </div>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-secondary" onclick="goToScreen('screen-name')">Kembali</button>
+      <button class="btn btn-primary" onclick="startGame()">Masuk Arena Ekspedisi</button>
+    </div>
+  </section>
+
+  <!-- 4. Arena Ekspedisi Luas -->
+  <section id="screen-arena" class="screen">
+    <div class="arena-wrapper">
+      <div class="terrain-banner">
+        <span id="zoneLabel">Zona: Hutan</span>
+        <span id="terrainStatus">Medan: Jalur Ekspedisi</span>
+        <span id="nearestTarget">Cari titik kamera di minimap!</span>
+      </div>
+      <div class="canvas-container">
+        <canvas id="gameCanvas" width="880" height="480"></canvas>
+      </div>
+      <div class="dpad-container" aria-label="Kontrol Arah">
+        <button class="dpad-btn dpad-up" data-dir="up">▲</button>
+        <button class="dpad-btn dpad-left" data-dir="left">◀</button>
+        <button class="dpad-btn dpad-down" data-dir="down">▼</button>
+        <button class="dpad-btn dpad-right" data-dir="right">▶</button>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-outline" onclick="openAlbumFromArena()">Album Satwa (<span id="albumCountBtn">0</span>/10)</button>
+        <button class="btn btn-secondary" onclick="goToLeaderboard()">Rank Board</button>
+        <button class="btn btn-accent" id="finishEarlyBtn" style="display:none;" onclick="showFinalScore()">Lihat Skor Akhir</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Tantangan IPAS -->
+  <section id="screen-quiz" class="screen">
+    <div class="quiz-card">
+      <div class="quiz-meta">
+        <span class="badge badge-hutan" id="quizZoneBadge">Zona Hutan</span>
+        <span id="quizMaterial">Bab 1 Sistem Pencernaan</span>
+        <span class="timer-pill" id="quizTimer">Waktu: 45 dtk</span>
+      </div>
+      <div id="quizAnimalTarget" style="font-size:0.9rem;color:#475569;font-weight:600;">Misi Dokumentasi</div>
+      <div class="quiz-question" id="quizQuestionText"></div>
+      <div id="quizOptionsArea" class="options-list"></div>
+    </div>
+  </section>
+
+  <!-- 6. Umpan Balik -->
+  <section id="screen-feedback" class="screen">
+    <div class="feedback-box feedback-correct" id="feedbackBox">
+      <h2 id="feedbackTitle"></h2>
+      <p id="feedbackPoints" style="font-weight:700;font-size:1.05rem;color:#1b5e20;"></p>
+      <p id="feedbackKey" style="font-weight:600;color:#1f2933;"></p>
+      <p id="feedbackExplanation"></p>
+      <div class="btn-group" id="feedbackActions"></div>
+    </div>
+  </section>
+
+  <!-- 7. Hasil Potret -->
+  <section id="screen-portrait" class="screen">
+    <h2>Hasil Potret Ekspedisi!</h2>
+    <div class="portrait-card">
+      <div class="portrait-canvas-wrap">
+        <canvas id="portraitCanvas" width="480" height="320"></canvas>
+      </div>
+      <h3 id="portraitName" style="color:var(--forest-dark);text-align:center;"></h3>
+      <div class="info-row"><strong>Daerah Asal:</strong> <span id="portraitOrigin"></span></div>
+      <div class="info-row"><strong id="portraitInfoLabel">Kenalan:</strong> <span id="portraitInfo"></span></div>
+      <div class="info-row"><strong>Tahukah Kamu?</strong> <span id="portraitFact"></span></div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="afterPortraitContinue()">Lanjut Ekspedisi</button>
+        <button class="btn btn-outline" onclick="openAlbumFromPortrait()">Lihat Album</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Album Satwa -->
+  <section id="screen-album" class="screen">
+    <h2>Album Satwa Nusantara (<span id="albumHeaderCount">0</span>/10)</h2>
+    <div class="album-grid" id="albumGrid"></div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="returnFromAlbum()">Kembali</button>
+      <button class="btn btn-accent" id="albumFinishBtn" style="display:none;" onclick="showFinalScore()">Lihat Skor Akhir</button>
+    </div>
+  </section>
+
+  <!-- 9. Skor Akhir -->
+  <section id="screen-score" class="screen">
+    <h2>Ekspedisi Selesai!</h2>
+    <div class="feedback-box feedback-correct">
+      <p style="font-size:1.1rem;">Hebat sekali, <strong id="finalPlayerName"></strong>!</p>
+      <div style="font-size:2.2rem;font-weight:800;color:var(--forest-dark);" id="finalScoreValue">0 Poin</div>
+      <p id="finalStatsText"></p>
+      <p class="status-note" id="saveStatusText">Menyimpan skor ke Rank Board online...</p>
+      <div class="btn-group">
+        <button class="btn btn-outline" onclick="openAlbumFromScore()">Buka Album Satwa</button>
+        <button class="btn btn-primary" onclick="goToLeaderboard()">Lihat Podium &amp; Rank Board</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Podium & Rank Board Online -->
+  <section id="screen-leaderboard" class="screen">
+    <h2>Podium &amp; Rank Board Online</h2>
+    <div class="room-filter-bar">
+      <label for="leaderboardRoomFilter">Kode Ruang:</label>
+      <input type="text" id="leaderboardRoomFilter" placeholder="UMUM" />
+      <button class="btn btn-outline" style="padding:6px 12px;font-size:0.86rem;" onclick="renderLeaderboard()">Segarkan</button>
+    </div>
+    <p class="status-note" id="lbStatusText">Memuat data peringkat bersama...</p>
+    <div class="podium-wrap" id="podiumWrap"></div>
+    <table class="leaderboard-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Penjelajah</th>
+          <th>Ruang</th>
+          <th>Skor</th>
+          <th>Satwa</th>
+        </tr>
+      </thead>
+      <tbody id="leaderboardBody"></tbody>
+    </table>
+    <div class="btn-group">
+      <button class="btn btn-secondary" onclick="goToScreen(state.completedIds.length > 0 ? 'screen-arena' : 'screen-home')">Kembali</button>
+      <button class="btn btn-primary" onclick="restartGame()">Main Lagi</button>
+    </div>
+  </section>
+</div>
+
+<!-- Modal Guru -->
+<div class="modal-backdrop" id="teacherModal">
+  <div class="modal-box">
+    <h3>Mode Penyiapan Guru: Foto Satwa Lokal</h3>
+    <p style="font-size:0.88rem;">Unggah foto lokal untuk menguji blur/mozaik area wajah.</p>
+    <div id="teacherUploadList" style="display:flex;flex-direction:column;gap:8px;"></div>
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="closeTeacherModal()">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // =========================================================================
+  // 1. KONFIGURASI FIREBASE REALTIME DATABASE (TANPA LOGIN SISWA)
+  // =========================================================================
+  const FIREBASE_DB_URL = "https://game-edukasi-siswa-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+  // =========================================================================
+  // 2. ASET FOTO & KOORDINAT BLUR WAJAH
+  // =========================================================================
+  const PHOTO_ASSETS = {
+    orangutan:       { src: './foto/orangutan.jpg',       face: { x: 0.34, y: 0.14, w: 0.30, h: 0.32 } },
+    harimau:         { src: './foto/harimau.jpg',         face: { x: 0.28, y: 0.16, w: 0.32, h: 0.32 } },
+    owa_jawa:        { src: './foto/owa_jawa.jpg',        face: { x: 0.35, y: 0.14, w: 0.28, h: 0.30 } },
+    komodo:          { src: './foto/komodo.jpg',          face: { x: 0.18, y: 0.28, w: 0.28, h: 0.26 } },
+    jalak_bali:      { src: './foto/jalak_bali.jpg',      face: { x: 0.38, y: 0.16, w: 0.24, h: 0.26 } },
+    bekantan:        { src: './foto/bekantan.jpg',        face: { x: 0.33, y: 0.14, w: 0.30, h: 0.32 } },
+    bangau_tongtong: { src: './foto/bangau_tongtong.jpg', face: { x: 0.36, y: 0.12, w: 0.26, h: 0.28 } },
+    tarsius:         { src: './foto/tarsius.jpg',         face: { x: 0.34, y: 0.16, w: 0.30, h: 0.30 } },
+    maleo:           { src: './foto/maleo.jpg',           face: { x: 0.36, y: 0.14, w: 0.26, h: 0.28 } },
+    babirusa:        { src: './foto/babirusa.jpg',        face: { x: 0.28, y: 0.18, w: 0.32, h: 0.30 } }
+  };
+
+  // =========================================================================
+  // 3. KONFIGURASI DUNIA LUAS (2400 x 1600)
+  // =========================================================================
+  const WORLD_W = 2400;
+  const WORLD_H = 1600;
+
+  const RIVER = { x: 420, w: 100 };
+  const BRIDGES = [
+    { x: 400, y: 310, w: 140, h: 90 },
+    { x: 400, y: 980, w: 140, h: 90 }
+  ];
+
+  const MUD_PITS = [
+    { x: 1680, y: 200, w: 280, h: 240 },
+    { x: 1920, y: 650, w: 320, h: 280 },
+    { x: 1700, y: 1120, w: 360, h: 260 }
+  ];
+  const BOARDWALKS = [
+    { x: 1600, y: 300, w: 580, h: 55 },
+    { x: 1850, y: 300, w: 55, h: 900 },
+    { x: 1650, y: 1180, w: 550, h: 55 }
+  ];
+
+  const TREES = [
+    [120,180],[260,120],[180,520],[320,640],[140,860],[290,1180],[190,1400],
+    [600,180],[690,480],[620,820],[710,1240],[640,1420]
+  ];
+  const ROCKS = [
+    [940,220],[1120,160],[1380,290],[1020,620],[1260,720],[1460,540],[980,1100],[1320,1260],[1480,1380]
+  ];
+
+  // =========================================================================
+  // 4. DATA 10 TANTANGAN IPAS & 10 SATWA NUSANTARA
+  // =========================================================================
+  const CHALLENGES = [
+    {
+      id: 'orangutan', zone: 'Hutan', badgeClass: 'badge-hutan',
+      x: 240, y: 355, name: 'Orangutan', origin: 'Kalimantan',
+      material: 'Bab 1 Sistem Pencernaan', type: 'mc',
+      question: 'Setelah makanan dikunyah di mulut, saluran yang mendorong makanan menuju lambung adalah apa?',
+      options: ['Kerongkongan', 'Trakea', 'Bronkus', 'Alveoli'], answer: 'Kerongkongan',
+      explanation: 'Kerongkongan menghubungkan mulut dengan lambung dalam urutan organ pencernaan.',
+      info: 'Orangutan adalah hewan yang pandai memanjat pohon. Ia tinggal di hutan Kalimantan dan menghabiskan banyak waktunya di atas pohon.',
+      fact: 'Orangutan membantu menumbuhkan pohon-pohon baru! Saat memakan buah, bijinya bisa ikut tersebar melalui kotorannya. Biji tersebut kemudian dapat tumbuh menjadi pohon baru. Karena itulah, orangutan dijuluki tukang kebun hutan.',
+      bgHex: '#c8e6c9', shapeColor: '#bf360c'
+    },
+    {
+      id: 'harimau', zone: 'Hutan', badgeClass: 'badge-hutan',
+      x: 680, y: 600, name: 'Harimau Sumatra', origin: 'Sumatra',
+      material: 'Bab 1 Sistem Pencernaan', type: 'tf',
+      question: 'Di dalam sistem pencernaan manusia, penyerapan sari-sari makanan berlangsung di usus halus.',
+      options: ['Benar', 'Salah'], answer: 'Benar',
+      explanation: 'Setelah diolah di lambung, sari makanan diserap di usus halus sebelum sisa makanan menuju usus besar.',
+      info: 'Harimau Sumatra adalah jenis harimau yang hanya hidup di Pulau Sumatra. Ukuran tubuhnya lebih kecil dibandingkan jenis harimau lainnya dan bulunya berwarna lebih gelap.',
+      fact: 'Setiap harimau Sumatra memiliki pola belang yang berbeda! Sama seperti sidik jari manusia, pola belang ini dapat membantu peneliti mengenali satu harimau dengan harimau lainnya.',
+      bgHex: '#a5d6a7', shapeColor: '#e65100'
+    },
+    {
+      id: 'owa_jawa', zone: 'Hutan', badgeClass: 'badge-hutan',
+      x: 260, y: 1030, name: 'Owa Jawa', origin: 'Jawa',
+      material: 'Bab 1 Penyakit Pencernaan', type: 'short',
+      question: 'Gangguan pencernaan yang ditandai buang air besar encer lebih sering dari biasanya disebut apa?',
+      acceptedAnswers: ['diare'], answer: 'Diare',
+      explanation: 'Diare termasuk gangguan sistem pencernaan yang dapat dicegah dengan menjaga kebersihan makanan dan mencuci tangan.',
+      info: 'Owa Jawa adalah hewan sejenis kera yang hidup di hutan Pulau Jawa. Bulunya berwarna abu-abu keperakan dan ia tidak memiliki ekor.',
+      fact: 'Lengan Owa Jawa lebih panjang daripada kakinya. Lengan panjang ini membantunya berayun dari satu pohon ke pohon lain dengan lincah!',
+      bgHex: '#c5e1a5', shapeColor: '#607d8b'
+    },
+    {
+      id: 'tarsius', zone: 'Hutan', badgeClass: 'badge-hutan',
+      x: 690, y: 1120, name: 'Tarsius', origin: 'Sulawesi',
+      material: 'Bab 1 Gizi Seimbang', type: 'mc',
+      question: 'Saat memeriksa kandungan GGL pada kemasan jajanan sesuai panduan gizi seimbang, singkatan GGL berarti apa?',
+      options: ['Gula, Garam, Lemak', 'Gizi, Gerak, Lari', 'Gandum, Gas, Larutan', 'Garam, Getah, Logam'], answer: 'Gula, Garam, Lemak',
+      explanation: 'Membatasi asupan gula, garam, dan lemak membantu menjaga kesehatan tubuh serta mengurangi risiko gangguan kesehatan.',
+      info: 'Tarsius adalah primata kecil yang aktif pada malam hari. Hewan ini memiliki mata besar dan dapat ditemukan di Sulawesi.',
+      fact: 'Mata tarsius sangat besar, bahkan lebih besar daripada otaknya! Tarsius juga bisa mengeluarkan suara ultrasonik, yaitu suara dengan frekuensi sangat tinggi yang tidak dapat didengar oleh telinga manusia.',
+      bgHex: '#dcedc8', shapeColor: '#795548'
+    },
+    {
+      id: 'komodo', zone: 'Savana', badgeClass: 'badge-savana',
+      x: 1080, y: 360, name: 'Komodo', origin: 'Nusa Tenggara Timur',
+      material: 'Bab 2 Sistem Pernapasan', type: 'mc',
+      question: 'Bagian kecil di ujung saluran paru-paru tempat pertukaran oksigen dan karbon dioksida disebut apa?',
+      options: ['Alveoli', 'Lambung', 'Kerongkongan', 'Usus besar'], answer: 'Alveoli',
+      explanation: 'Udara mengalir dari hidung, laring, trakea, bronkus, dan bronkiolus hingga sampai di alveoli. Di bagian inilah terjadi pertukaran gas.',
+      info: 'Komodo adalah kadal terbesar di dunia. Hewan ini hidup di beberapa pulau di Nusa Tenggara Timur.',
+      fact: 'Komodo memiliki lidah bercabang yang membantunya mengenali bau. Dengan bantuan organ khusus di dalam mulutnya, komodo dapat mengetahui arah datangnya bau mangsa. Keren, ya!',
+      bgHex: '#fff3cd', shapeColor: '#5d4037'
+    },
+    {
+      id: 'jalak_bali', zone: 'Savana', badgeClass: 'badge-savana',
+      x: 1320, y: 780, name: 'Jalak Bali', origin: 'Bali',
+      material: 'Bab 2 Sistem Pernapasan', type: 'mc',
+      question: 'Otot berbentuk kubah di bawah paru-paru yang ikut bergerak saat kita menarik dan mengembuskan napas adalah apa?',
+      options: ['Diafragma', 'Usus halus', 'Rektum', 'Laring'], answer: 'Diafragma',
+      explanation: 'Diafragma bekerja membantu memperbesar dan mengecilkan rongga dada ketika bernapas.',
+      info: 'Jalak Bali adalah burung cantik berbulu putih. Ujung sayap dan ekornya berwarna hitam, serta memiliki jambul panjang di kepalanya.',
+      fact: 'Kulit di sekitar mata Jalak Bali berwarna biru! Burung ini juga istimewa karena secara alami hanya ditemukan di Pulau Bali.',
+      bgHex: '#ffe082', shapeColor: '#eceff1'
+    },
+    {
+      id: 'maleo', zone: 'Savana', badgeClass: 'badge-savana',
+      x: 1120, y: 1240, name: 'Maleo', origin: 'Sulawesi',
+      material: 'Bab 2 Sistem Pernapasan', type: 'tf',
+      question: 'Asma, pneumonia, dan tuberkulosis termasuk contoh penyakit yang menyerang organ pernapasan.',
+      options: ['Benar', 'Salah'], answer: 'Benar',
+      explanation: 'Ketiga penyakit tersebut mengganggu saluran dan jaringan pernapasan sehingga perlu dicegah dengan menjaga kesehatan dan lingkungan.',
+      info: 'Maleo adalah burung khas Sulawesi. Berbeda dari kebanyakan burung, maleo tidak mengerami telurnya dengan tubuhnya sendiri. Ia mengubur telur di dalam pasir atau tanah yang hangat.',
+      fact: 'Telur maleo ukurannya sekitar 5–6 kali lebih besar daripada telur ayam! Panas matahari atau panas bumi membantu menghangatkan telur hingga menetas. Setelah keluar dari dalam tanah, anak maleo sudah mampu terbang.',
+      bgHex: '#ffecb3', shapeColor: '#263238'
+    },
+    {
+      id: 'bekantan', zone: 'Rawa', badgeClass: 'badge-rawa',
+      x: 1850, y: 325, name: 'Bekantan', origin: 'Kalimantan',
+      material: 'Bab 3 Jejak Sang Pahlawan', type: 'short',
+      question: 'Program Politik Etis pada masa penjajahan Belanda terdiri atas irigasi, emigrasi, dan satu bidang lagi, yaitu apa?',
+      acceptedAnswers: ['edukasi', 'pendidikan', 'edukasi atau pendidikan'], answer: 'Edukasi atau pendidikan',
+      explanation: 'Tiga program Politik Etis meliputi irigasi, edukasi, dan emigrasi.',
+      info: 'Bekantan adalah monyet khas Kalimantan yang mudah dikenali dari hidungnya yang besar dan panjang. Ia banyak tinggal di hutan bakau, tepi sungai, dan daerah rawa.',
+      fact: 'Bekantan ternyata pandai berenang! Jari-jari kakinya memiliki selaput yang membantunya bergerak di air. Bahkan, bekantan mampu menyelam untuk menyeberangi sungai.',
+      bgHex: '#b2ebf2', shapeColor: '#d84315'
+    },
+    {
+      id: 'bangau_tongtong', zone: 'Rawa', badgeClass: 'badge-rawa',
+      x: 2130, y: 720, name: 'Bangau Tongtong', origin: 'Rawa Nusantara',
+      material: 'Bab 3 Jejak Sang Pahlawan', type: 'mc',
+      question: 'Tokoh pahlawan nasional asal Papua yang dipelajari pada materi Jejak Sang Pahlawan adalah siapa?',
+      options: ['Silas Papare', 'Pattimura', 'Pangeran Antasari', 'Sam Ratulangi'], answer: 'Silas Papare',
+      explanation: 'Silas Papare merupakan pahlawan nasional dari Papua yang berjuang mempertahankan persatuan Indonesia.',
+      info: 'Bangau Tongtong adalah burung berukuran besar yang sering ditemukan di daerah rawa dan lahan basah. Makanannya antara lain ikan, katak, dan hewan-hewan kecil.',
+      fact: 'Saat terbang, Bangau Tongtong melipat lehernya ke belakang. Bentuknya jadi terlihat berbeda dari banyak burung bangau lain yang terbang dengan leher lurus!',
+      bgHex: '#b2dfdb', shapeColor: '#37474f'
+    },
+    {
+      id: 'babirusa', zone: 'Rawa', badgeClass: 'badge-rawa',
+      x: 1880, y: 1205, name: 'Babirusa', origin: 'Sulawesi',
+      material: 'Bab 3 Jejak Sang Pahlawan', type: 'tf',
+      question: 'Pangeran Antasari dan Ki Hadjar Dewantara termasuk tokoh pahlawan nasional Indonesia.',
+      options: ['Benar', 'Salah'], answer: 'Benar',
+      explanation: 'Keduanya merupakan tokoh pahlawan nasional yang dipelajari bersama tokoh lain seperti Pattimura, Sam Ratulangi, H. R. Rasuna Said, dan Silas Papare.',
+      info: 'Babirusa adalah hewan liar sejenis babi yang hidup di Sulawesi dan beberapa pulau di sekitarnya. Hewan ini memiliki taring panjang yang melengkung ke atas sehingga terlihat seperti tanduk.',
+      fact: 'Taring babirusa jantan memang terlihat kuat dan menyeramkan, tetapi sebenarnya cukup rapuh. Saat bertarung, babirusa jantan bisa berdiri dengan kedua kaki belakang dan saling mendorong menggunakan kaki depan, seperti sedang bertinju!',
+      bgHex: '#80deea', shapeColor: '#4e342e'
+    }
+  ];
+
+  // =========================================================================
+  // 5. STATE & UI
+  // =========================================================================
+  const PRAISES = ['Masyaallah, tepat sekali!', 'Hebat, jawabanmu benar!', 'Bagus sekali, kamu teliti!', 'Mantap, teruskan semangat belajarmu!'];
+  const ENCOURAGEMENTS = ['Tidak apa-apa, yuk belajar lagi!', 'Hampir tepat, perhatikan penjelasannya, ya!'];
+  const STORAGE_KEY = 'misi_potret_satwa_rank_v3';
+
+  let state = {
+    playerName: '',
+    playerColor: '#e53935',
+    roomCode: 'UMUM',
+    score: 0,
+    completedIds: [],
+    currentChallenge: null,
+    playerX: 160,
+    playerY: 355,
+    playerAngle: 0,
+    timeLeft: 45,
+    timerInterval: null,
+    retryInterval: null,
+    keysPressed: {},
+    albumReturnScreen: 'screen-arena',
+    gameLoopId: null,
+    inArena: false
+  };
+
+  function goToScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    state.inArena = (id === 'screen-arena');
+    const showHud = ['screen-arena','screen-quiz','screen-feedback','screen-portrait','screen-album'].includes(id);
+    document.getElementById('topStats').style.display = showHud ? 'flex' : 'none';
+    updateHUD();
+  }
+
+  function updateHUD() {
+    document.getElementById('hudPlayer').textContent = state.playerName || 'Penjelajah';
+    const roomEl = document.getElementById('hudRoom');
+    roomEl.style.display = 'inline-block';
+    roomEl.textContent = 'Ruang: ' + (state.roomCode || 'UMUM');
+    document.getElementById('hudScore').textContent = 'Skor: ' + state.score;
+    document.getElementById('hudProgress').textContent = state.completedIds.length + '/10';
+    document.getElementById('albumCountBtn').textContent = state.completedIds.length;
+    document.getElementById('albumHeaderCount').textContent = state.completedIds.length;
+    const allDone = state.completedIds.length === CHALLENGES.length;
+    document.getElementById('finishEarlyBtn').style.display = allDone ? 'inline-flex' : 'none';
+    document.getElementById('albumFinishBtn').style.display = allDone ? 'inline-flex' : 'none';
+  }
+
+  document.querySelectorAll('#colorPicker .color-option').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#colorPicker .color-option').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      state.playerColor = btn.dataset.color;
+    });
+  });
+
+  function sanitizeRoom(val) {
+    const cleaned = (val || '').toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+    return cleaned || 'UMUM';
+  }
+
+  function savePlayerAndContinue() {
+    const raw = document.getElementById('playerNameInput').value.trim();
+    if (!raw) { alert('Silakan isi nama panggilanmu terlebih dahulu!'); return; }
+    state.playerName = raw;
+    state.roomCode = sanitizeRoom(document.getElementById('roomCodeInput').value);
+    document.getElementById('leaderboardRoomFilter').value = state.roomCode;
+    goToScreen('screen-instructions');
+  }
+
+  function startGame() {
+    state.score = 0;
+    state.completedIds = [];
+    state.playerX = 160;
+    state.playerY = 355;
+    state.playerAngle = 0;
+    goToScreen('screen-arena');
+    if (!state.gameLoopId) loopArena();
+  }
+
+  // =========================================================================
+  // 6. ENGINE DUNIA LUAS + KAMERA + MEDAN
+  // =========================================================================
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+
+  window.addEventListener('keydown', e => {
+    if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key) && state.inArena) e.preventDefault();
+    state.keysPressed[e.key.toLowerCase()] = true;
+  });
+  window.addEventListener('keyup', e => { state.keysPressed[e.key.toLowerCase()] = false; });
+
+  document.querySelectorAll('.dpad-btn').forEach(btn => {
+    const dir = btn.dataset.dir;
+    const setDir = (v) => { state.keysPressed['dpad_' + dir] = v; };
+    btn.addEventListener('pointerdown', e => { e.preventDefault(); setDir(true); });
+    btn.addEventListener('pointerup', () => setDir(false));
+    btn.addEventListener('pointerleave', () => setDir(false));
+    btn.addEventListener('pointercancel', () => setDir(false));
+  });
+
+  function rectContains(r, x, y) {
+    return x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
+  }
+
+  function loopArena() {
+    if (state.inArena) {
+      updatePlayer();
+      drawWorld();
+    }
+    state.gameLoopId = requestAnimationFrame(loopArena);
+  }
+
+  function updatePlayer() {
+    let dx = 0, dy = 0;
+    if (state.keysPressed['arrowup'] || state.keysPressed['w'] || state.keysPressed['dpad_up']) dy -= 1;
+    if (state.keysPressed['arrowdown'] || state.keysPressed['s'] || state.keysPressed['dpad_down']) dy += 1;
+    if (state.keysPressed['arrowleft'] || state.keysPressed['a'] || state.keysPressed['dpad_left']) dx -= 1;
+    if (state.keysPressed['arrowright'] || state.keysPressed['d'] || state.keysPressed['dpad_right']) dx += 1;
+
+    const onBridge = BRIDGES.some(b => rectContains(b, state.playerX, state.playerY));
+    const onBoardwalk = BOARDWALKS.some(b => rectContains(b, state.playerX, state.playerY));
+    const inMud = !onBoardwalk && MUD_PITS.some(m => rectContains(m, state.playerX, state.playerY));
+    const speed = inMud ? 2.1 : (onBoardwalk || onBridge ? 5.2 : 4.2);
+
+    const zone = state.playerX < 800 ? 'Hutan' : state.playerX < 1600 ? 'Savana' : 'Rawa';
+    document.getElementById('zoneLabel').textContent = 'Zona: ' + zone;
+    document.getElementById('terrainStatus').textContent =
+      onBridge ? 'Medan: Jembatan Kayu (Aman!)' :
+      onBoardwalk ? 'Medan: Titian Rawa (Cepat!)' :
+      inMud ? 'Medan: Lumpur Rawa (Melambat)' :
+      'Medan: Jalur Ekspedisi';
+
+    if (dx !== 0 || dy !== 0) {
+      const inv = 1 / Math.sqrt(dx * dx + dy * dy);
+      dx *= inv; dy *= inv;
+      state.playerAngle = Math.atan2(dy, dx);
+
+      let nx = Math.max(30, Math.min(WORLD_W - 30, state.playerX + dx * speed));
+      let ny = Math.max(30, Math.min(WORLD_H - 30, state.playerY + dy * speed));
+
+      const nextInRiver = nx >= RIVER.x && nx <= RIVER.x + RIVER.w;
+      const nextOnBridge = BRIDGES.some(b => rectContains(b, nx, ny));
+      if (nextInRiver && !nextOnBridge) {
+        document.getElementById('terrainStatus').textContent = 'Sungai berarus! Gunakan jembatan kayu!';
+      } else {
+        state.playerX = nx;
+        state.playerY = ny;
+      }
+    }
+
+    let nearest = null, minD = Infinity;
+    for (const c of CHALLENGES) {
+      if (state.completedIds.includes(c.id)) continue;
+      const d = Math.hypot(state.playerX - c.x, state.playerY - c.y);
+      if (d < minD) { minD = d; nearest = c; }
+      if (d < 42) {
+        state.keysPressed = {};
+        openChallenge(c);
+        return;
+      }
+    }
+    if (nearest) {
+      document.getElementById('nearestTarget').textContent = 'Terdekat: ' + nearest.name + ' (' + Math.round(minD / 10) + ' m)';
+    } else {
+      document.getElementById('nearestTarget').textContent = 'Semua 10 satwa terpotret!';
+    }
+  }
+
+  function drawWorld() {
+    const camX = Math.max(0, Math.min(WORLD_W - canvas.width, state.playerX - canvas.width / 2));
+    const camY = Math.max(0, Math.min(WORLD_H - canvas.height, state.playerY - canvas.height / 2));
+
+    ctx.save();
+    ctx.translate(-camX, -camY);
+
+    ctx.fillStyle = '#a5d6a7'; ctx.fillRect(0, 0, 800, WORLD_H);
+    ctx.fillStyle = '#ffe082'; ctx.fillRect(800, 0, 800, WORLD_H);
+    ctx.fillStyle = '#80cbc4'; ctx.fillRect(1600, 0, 800, WORLD_H);
+
+    ctx.fillStyle = '#29b6f6';
+    ctx.fillRect(RIVER.x, 0, RIVER.w, WORLD_H);
+    ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+    ctx.lineWidth = 3;
+    for (let y = 40; y < WORLD_H; y += 100) {
+      ctx.beginPath(); ctx.moveTo(RIVER.x + 25, y); ctx.lineTo(RIVER.x + 25, y + 35); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(RIVER.x + 70, y + 30); ctx.lineTo(RIVER.x + 70, y + 65); ctx.stroke();
+    }
+
+    BRIDGES.forEach(b => {
+      ctx.fillStyle = '#8d6e63';
+      ctx.fillRect(b.x, b.y, b.w, b.h);
+      ctx.strokeStyle = '#4e342e'; ctx.lineWidth = 3;
+      ctx.strokeRect(b.x, b.y, b.w, b.h);
+      for (let x = b.x + 15; x < b.x + b.w; x += 18) {
+        ctx.beginPath(); ctx.moveTo(x, b.y); ctx.lineTo(x, b.y + b.h); ctx.stroke();
+      }
+    });
+
+    MUD_PITS.forEach(m => {
+      ctx.fillStyle = '#6d4c41';
+      ctx.beginPath();
+      ctx.roundRect(m.x, m.y, m.w, m.h, 36);
+      ctx.fill();
+    });
+
+    BOARDWALKS.forEach(b => {
+      ctx.fillStyle = '#a1887f';
+      ctx.fillRect(b.x, b.y, b.w, b.h);
+      ctx.strokeStyle = '#5d4037'; ctx.lineWidth = 2;
+      ctx.strokeRect(b.x, b.y, b.w, b.h);
+    });
+
+    ctx.strokeStyle = 'rgba(121,85,72,0.35)';
+    ctx.lineWidth = 38;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(160, 355); ctx.lineTo(680, 355); ctx.lineTo(680, 600);
+    ctx.lineTo(1080, 360); ctx.lineTo(1320, 780); ctx.lineTo(1120, 1240);
+    ctx.stroke();
+
+    TREES.forEach(([x, y]) => {
+      ctx.fillStyle = 'rgba(0,0,0,0.16)';
+      ctx.beginPath(); ctx.arc(x + 6, y + 6, 36, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#2e7d32';
+      ctx.beginPath(); ctx.arc(x, y, 36, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#43a047';
+      ctx.beginPath(); ctx.arc(x - 8, y - 8, 22, 0, Math.PI * 2); ctx.fill();
+    });
+
+    ROCKS.forEach(([x, y]) => {
+      ctx.fillStyle = '#8d6e63';
+      ctx.beginPath(); ctx.ellipse(x, y, 32, 22, 0.3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#a1887f';
+      ctx.beginPath(); ctx.ellipse(x - 5, y - 5, 18, 12, 0.3, 0, Math.PI * 2); ctx.fill();
+    });
+
+    CHALLENGES.forEach((c, idx) => {
+      const done = state.completedIds.includes(c.id);
+      ctx.beginPath(); ctx.arc(c.x, c.y, 26, 0, Math.PI * 2);
+      ctx.fillStyle = done ? '#43a047' : '#ffffff'; ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = done ? '#1b5e20' : (c.zone === 'Hutan' ? '#2e7d32' : c.zone === 'Savana' ? '#ef6c00' : '#00838f');
+      ctx.stroke();
+
+      if (done) {
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(c.x - 9, c.y); ctx.lineTo(c.x - 2, c.y + 7); ctx.lineTo(c.x + 10, c.y - 7); ctx.stroke();
+      } else {
+        ctx.fillStyle = '#334155'; ctx.fillRect(c.x - 10, c.y - 7, 20, 14);
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(c.x, c.y, 4.5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      ctx.font = 'bold 13px Segoe UI, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#0f172a';
+      ctx.fillText((idx + 1) + '. ' + c.name, c.x, c.y + 42);
+    });
+
+    ctx.save();
+    ctx.translate(state.playerX, state.playerY);
+    ctx.rotate(state.playerAngle);
+    ctx.fillStyle = 'rgba(0,0,0,0.25)';
+    ctx.fillRect(-19, -12, 42, 30);
+    ctx.fillStyle = state.playerColor;
+    ctx.beginPath(); ctx.roundRect(-22, -15, 44, 30, 8); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#263238';
+    ctx.fillRect(4, -11, 10, 22);
+    ctx.fillStyle = '#80deea';
+    ctx.beginPath(); ctx.arc(0, 0, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    ctx.font = 'bold 12px Segoe UI, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#0f172a';
+    ctx.fillText(state.playerName, state.playerX, state.playerY - 26);
+
+    ctx.restore();
+
+    // Minimap
+    const mw = 156, mh = 104, mx = canvas.width - mw - 12, my = 12;
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+    ctx.fillRect(mx - 3, my - 3, mw + 6, mh + 6);
+    ctx.fillStyle = '#a5d6a7'; ctx.fillRect(mx, my, mw / 3, mh);
+    ctx.fillStyle = '#ffe082'; ctx.fillRect(mx + mw / 3, my, mw / 3, mh);
+    ctx.fillStyle = '#80cbc4'; ctx.fillRect(mx + (2 * mw) / 3, my, mw / 3, mh);
+    ctx.fillStyle = '#29b6f6'; ctx.fillRect(mx + (RIVER.x / WORLD_W) * mw, my, (RIVER.w / WORLD_W) * mw, mh);
+
+    CHALLENGES.forEach(c => {
+      const done = state.completedIds.includes(c.id);
+      ctx.fillStyle = done ? '#1b5e20' : '#ef4444';
+      ctx.beginPath();
+      ctx.arc(mx + (c.x / WORLD_W) * mw, my + (c.y / WORLD_H) * mh, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    ctx.fillStyle = '#ffffff';
+    ctx.strokeStyle = '#000'; ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(mx + (state.playerX / WORLD_W) * mw, my + (state.playerY / WORLD_H) * mh, 4.2, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+  }
+
+  // =========================================================================
+  // 7. TANTANGAN, UMPAN BALIK, POTRET BLUR, ALBUM
+  // =========================================================================
+  function openChallenge(challenge) {
+    state.currentChallenge = challenge;
+    clearInterval(state.timerInterval);
+    state.timeLeft = 45;
+
+    const badge = document.getElementById('quizZoneBadge');
+    badge.textContent = 'Zona ' + challenge.zone;
+    badge.className = 'badge ' + challenge.badgeClass;
+
+    document.getElementById('quizMaterial').textContent = challenge.material;
+    document.getElementById('quizAnimalTarget').textContent = 'Misi Dokumentasi: ' + challenge.name + ' — ' + challenge.origin;
+    document.getElementById('quizQuestionText').textContent = challenge.question;
+    document.getElementById('quizTimer').textContent = 'Waktu: ' + state.timeLeft + ' dtk';
+
+    const area = document.getElementById('quizOptionsArea');
+    area.innerHTML = '';
+
+    if (challenge.type === 'mc' || challenge.type === 'tf') {
+      challenge.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(opt);
+        area.appendChild(btn);
+      });
+    } else {
+      const wrap = document.createElement('div');
+      wrap.className = 'short-input-wrap';
+      const inp = document.createElement('input');
+      inp.type = 'text'; inp.placeholder = 'Ketik jawabanmu di sini...';
+      const sub = document.createElement('button');
+      sub.className = 'btn btn-primary'; sub.textContent = 'Kirim Jawaban';
+      sub.onclick = () => checkAnswer(inp.value);
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') checkAnswer(inp.value); });
+      wrap.appendChild(inp); wrap.appendChild(sub);
+      area.appendChild(wrap);
+    }
+
+    goToScreen('screen-quiz');
+    state.timerInterval = setInterval(() => {
+      state.timeLeft--;
+      document.getElementById('quizTimer').textContent = 'Waktu: ' + Math.max(0, state.timeLeft) + ' dtk';
+      if (state.timeLeft <= 0) { clearInterval(state.timerInterval); showFeedback(false, 0); }
+    }, 1000);
+  }
+
+  function normalizeText(s) { return (s || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+
+  function checkAnswer(userAns) {
+    clearInterval(state.timerInterval);
+    const c = state.currentChallenge;
+    const ok = c.type === 'short'
+      ? c.acceptedAnswers.some(a => normalizeText(a) === normalizeText(userAns))
+      : normalizeText(userAns) === normalizeText(c.answer);
+
+    if (ok) {
+      const bonus = Math.min(50, Math.max(0, state.timeLeft));
+      const gained = 100 + bonus;
+      state.score += gained;
+      if (!state.completedIds.includes(c.id)) state.completedIds.push(c.id);
+      showFeedback(true, gained);
+    } else {
+      showFeedback(false, 0);
+    }
+  }
+
+  function showFeedback(ok, gained) {
+    const c = state.currentChallenge;
+    const box = document.getElementById('feedbackBox');
+    const actions = document.getElementById('feedbackActions');
+    actions.innerHTML = '';
+    clearInterval(state.retryInterval);
+
+    if (ok) {
+      box.className = 'feedback-box feedback-correct';
+      document.getElementById('feedbackTitle').textContent = PRAISES[Math.floor(Math.random() * PRAISES.length)];
+      document.getElementById('feedbackPoints').textContent = '+' + gained + ' Poin';
+      document.getElementById('feedbackKey').textContent = 'Jawaban Benar: ' + c.answer;
+      document.getElementById('feedbackExplanation').textContent = c.explanation;
+      const btn = document.createElement('button');
+      btn.className = 'btn btn-primary';
+      btn.textContent = 'Potret ' + c.name;
+      btn.onclick = () => showPortrait(c);
+      actions.appendChild(btn);
+    } else {
+      box.className = 'feedback-box feedback-wrong';
+      document.getElementById('feedbackTitle').textContent = ENCOURAGEMENTS[Math.floor(Math.random() * ENCOURAGEMENTS.length)];
+      document.getElementById('feedbackPoints').textContent = 'Coba lagi setelah memahami penjelasan!';
+      document.getElementById('feedbackKey').textContent = 'Kunci: ' + c.answer;
+      document.getElementById('feedbackExplanation').textContent = c.explanation;
+      let wait = 5;
+      const btn = document.createElement('button');
+      btn.className = 'btn btn-accent'; btn.disabled = true;
+      btn.textContent = 'Ulangi (' + wait + ' dtk)';
+      actions.appendChild(btn);
+      state.retryInterval = setInterval(() => {
+        wait--;
+        if (wait <= 0) {
+          clearInterval(state.retryInterval);
+          btn.disabled = false; btn.textContent = 'Ulangi Tantangan';
+          btn.onclick = () => openChallenge(c);
+        } else {
+          btn.textContent = 'Ulangi (' + wait + ' dtk)';
+        }
+      }, 1000);
+    }
+    goToScreen('screen-feedback');
+  }
+
+  function renderBlurredPhoto(targetCanvas, challenge) {
+    const tCtx = targetCanvas.getContext('2d');
+    const W = targetCanvas.width, H = targetCanvas.height;
+    const asset = PHOTO_ASSETS[challenge.id];
+
+    const blurFace = (box) => {
+      const fx = Math.floor(box.x * W), fy = Math.floor(box.y * H);
+      const fw = Math.floor(box.w * W), fh = Math.floor(box.h * H);
+      tCtx.save();
+      tCtx.beginPath(); tCtx.rect(fx, fy, fw, fh); tCtx.clip();
+      tCtx.filter = 'blur(14px)'; tCtx.drawImage(targetCanvas, 0, 0); tCtx.filter = 'none';
+      const cell = Math.max(8, Math.floor(fw / 8));
+      for (let y = fy; y < fy + fh; y += cell) {
+        for (let x = fx; x < fx + fw; x += cell) {
+          const p = tCtx.getImageData(Math.min(W - 1, x + 2), Math.min(H - 1, y + 2), 1, 1).data;
+          tCtx.fillStyle = `rgba(${p[0]},${p[1]},${p[2]},0.85)`;
+          tCtx.fillRect(x, y, cell, cell);
+          tCtx.strokeStyle = 'rgba(255,255,255,0.22)'; tCtx.strokeRect(x, y, cell, cell);
+        }
+      }
+      tCtx.restore();
+    };
+
+    const drawFallback = () => {
+      tCtx.fillStyle = challenge.bgHex; tCtx.fillRect(0, 0, W, H);
+      tCtx.fillStyle = challenge.shapeColor;
+      tCtx.beginPath(); tCtx.ellipse(W * 0.5, H * 0.62, W * 0.22, H * 0.2, 0, 0, Math.PI * 2); tCtx.fill();
+      tCtx.beginPath(); tCtx.arc(W * 0.5, H * 0.30, W * 0.12, 0, Math.PI * 2); tCtx.fill();
+      blurFace(asset.face);
+      tCtx.fillStyle = 'rgba(15,23,42,0.78)'; tCtx.fillRect(10, H - 36, W - 20, 26);
+      tCtx.fillStyle = '#fff'; tCtx.font = 'bold 12px Segoe UI, sans-serif'; tCtx.textAlign = 'center';
+      tCtx.fillText('Gambar Cadangan — Tambah foto asli di Mode Guru / folder ./foto/', W / 2, H - 19);
+    };
+
+    const img = new Image();
+    img.onload = () => {
+      const rI = img.width / img.height, rC = W / H;
+      let sx = 0, sy = 0, sw = img.width, sh = img.height;
+      if (rI > rC) { sw = img.height * rC; sx = (img.width - sw) / 2; }
+      else { sh = img.width / rC; sy = (img.height - sh) / 2; }
+      tCtx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
+      blurFace(asset.face);
+    };
+    img.onerror = drawFallback;
+    img.src = asset.src;
+  }
+
+  function showPortrait(c) {
+    document.getElementById('portraitName').textContent = c.name;
+    document.getElementById('portraitOrigin').textContent = c.origin;
+    document.getElementById('portraitInfoLabel').textContent = 'Kenalan dengan ' + c.name + ':';
+    document.getElementById('portraitInfo').textContent = c.info;
+    document.getElementById('portraitFact').textContent = c.fact;
+    renderBlurredPhoto(document.getElementById('portraitCanvas'), c);
+    goToScreen('screen-portrait');
+  }
+
+  function afterPortraitContinue() {
+    if (state.completedIds.length === CHALLENGES.length) showFinalScore();
+    else goToScreen('screen-arena');
+  }
+
+  function openAlbumFromArena() { state.albumReturnScreen = 'screen-arena'; renderAlbum(); goToScreen('screen-album'); }
+  function openAlbumFromPortrait() { state.albumReturnScreen = 'screen-portrait'; renderAlbum(); goToScreen('screen-album'); }
+  function openAlbumFromScore() { state.albumReturnScreen = 'screen-score'; renderAlbum(); goToScreen('screen-album'); }
+  function returnFromAlbum() { goToScreen(state.albumReturnScreen); }
+
+  function renderAlbum() {
+    const grid = document.getElementById('albumGrid');
+    grid.innerHTML = '';
+    CHALLENGES.forEach(c => {
+      const unlocked = state.completedIds.includes(c.id);
+      const item = document.createElement('div');
+      item.className = 'album-item ' + (unlocked ? 'unlocked' : 'locked');
+      const thumb = document.createElement('div'); thumb.className = 'album-thumb';
+      if (unlocked) {
+        const mini = document.createElement('canvas'); mini.width = 240; mini.height = 180;
+        renderBlurredPhoto(mini, c); thumb.appendChild(mini);
+        item.onclick = () => showPortrait(c);
+      } else {
+        thumb.innerHTML = '<span style="font-size:2rem;color:#64748b;">?</span>';
+      }
+      item.appendChild(thumb);
+      const t = document.createElement('strong'); t.textContent = unlocked ? c.name : 'Terkunci';
+      const s = document.createElement('span'); s.style.fontSize = '0.8rem'; s.textContent = unlocked ? c.origin : 'Zona ' + c.zone;
+      item.appendChild(t); item.appendChild(s);
+      grid.appendChild(item);
+    });
+  }
+
+  // =========================================================================
+  // 8. SINKRONISASI RANK BOARD ONLINE (FIREBASE + CADANGAN LOKAL)
+  // =========================================================================
+  function getLocalLeaderboard() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; }
+  }
+
+  async function saveLeaderboard(entry) {
+    // 1. Cadangan lokal
+    const list = getLocalLeaderboard();
+    list.push(entry);
+    list.sort((a, b) => b.score - a.score);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 20))); } catch {}
+
+    // 2. Kirim ke Firebase Realtime Database
+    const statusEl = document.getElementById('saveStatusText');
+    const room = sanitizeRoom(entry.room);
+    try {
+      const res = await fetch(`${FIREBASE_DB_URL}/scores/${encodeURIComponent(room)}.json`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: entry.name,
+          room: room,
+          score: entry.score,
+          count: entry.count,
+          time: Date.now()
+        })
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      if (statusEl) statusEl.textContent = `Skor tersimpan ke Rank Board Online (Ruang: ${room})!`;
+    } catch (err) {
+      if (statusEl) statusEl.textContent = 'Offline: Skor tersimpan di perangkat ini saja.';
+    }
+  }
+
+  async function loadOnlineLeaderboard(roomInput) {
+    const room = sanitizeRoom(roomInput);
+    const statusEl = document.getElementById('lbStatusText');
+    try {
+      const res = await fetch(`${FIREBASE_DB_URL}/scores/${encodeURIComponent(room)}.json`);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      if (statusEl) statusEl.textContent = `Rank Board Online • Ruang: ${room} (Real-time antar HP)`;
+      if (!data) return [];
+      return Object.values(data).sort((a, b) => b.score - a.score).slice(0, 20);
+    } catch (err) {
+      if (statusEl) statusEl.textContent = 'Gagal terhubung ke server, menampilkan skor lokal.';
+      return getLocalLeaderboard().filter(r => !room || sanitizeRoom(r.room) === room);
+    }
+  }
+
+  function showFinalScore() {
+    document.getElementById('finalPlayerName').textContent = state.playerName;
+    document.getElementById('finalScoreValue').textContent = state.score + ' Poin';
+    document.getElementById('finalStatsText').textContent =
+      'Satwa terdokumentasi: ' + state.completedIds.length + ' / 10';
+    document.getElementById('saveStatusText').textContent = 'Menyimpan skor ke Rank Board online...';
+    saveLeaderboard({
+      name: state.playerName,
+      room: state.roomCode || 'UMUM',
+      score: state.score,
+      count: state.completedIds.length
+    });
+    goToScreen('screen-score');
+  }
+
+  async function renderLeaderboard() {
+    const filterEl = document.getElementById('leaderboardRoomFilter');
+    const room = sanitizeRoom(filterEl.value || state.roomCode || 'UMUM');
+    filterEl.value = room;
+
+    const podium = document.getElementById('podiumWrap');
+    const tbody = document.getElementById('leaderboardBody');
+    podium.innerHTML = '';
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Memuat...</td></tr>';
+
+    const list = await loadOnlineLeaderboard(room);
+    tbody.innerHTML = '';
+
+    if (list.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Belum ada skor di ruang ini. Jadilah yang pertama!</td></tr>';
+      return;
+    }
+
+    const top3 = [list[1], list[0], list[2]];
+    const cls = ['podium-2', 'podium-1', 'podium-3'];
+    const lbl = ['Juara 2', 'Juara 1', 'Juara 3'];
+    top3.forEach((p, idx) => {
+      if (!p) return;
+      const d = document.createElement('div');
+      d.className = 'podium-step ' + cls[idx];
+      d.innerHTML = `<div>${lbl[idx]}</div><div>${p.name}</div><div>${p.score} pts</div>`;
+      podium.appendChild(d);
+    });
+
+    list.forEach((r, i) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${i + 1}</td><td>${r.name}</td><td>${r.room || 'UMUM'}</td><td><strong>${r.score}</strong></td><td>${r.count}/10</td>`;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function goToLeaderboard() {
+    goToScreen('screen-leaderboard');
+    renderLeaderboard();
+  }
+
+  function restartGame() {
+    state.score = 0; state.completedIds = [];
+    state.playerX = 160; state.playerY = 355;
+    goToScreen('screen-name');
+  }
+
+  function openTeacherModal() {
+    const list = document.getElementById('teacherUploadList');
+    list.innerHTML = '';
+    CHALLENGES.forEach(c => {
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px;border-bottom:1px solid #e2e8f0;font-size:0.86rem;';
+      row.innerHTML = `<span><strong>${c.name}</strong></span>`;
+      const input = document.createElement('input');
+      input.type = 'file'; input.accept = 'image/*';
+      input.onchange = e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = ev => { PHOTO_ASSETS[c.id].src = ev.target.result; alert('Foto ' + c.name + ' dimuat!'); };
+        r.readAsDataURL(f);
+      };
+      row.appendChild(input); list.appendChild(row);
+    });
+    document.getElementById('teacherModal').classList.add('active');
+  }
+
+  function closeTeacherModal() { document.getElementById('teacherModal').classList.remove('active'); }
+</script>
+</body>
+</html>
