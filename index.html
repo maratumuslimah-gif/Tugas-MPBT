@@ -26,11 +26,9 @@
       margin: 0;
       padding: 0;
       overflow-x: hidden;
-      background:
-        radial-gradient(circle at 12% 18%, rgba(254, 240, 138, 0.65) 0%, transparent 32%),
-        radial-gradient(circle at 88% 15%, rgba(167, 243, 208, 0.65) 0%, transparent 34%),
-        radial-gradient(circle at 80% 88%, rgba(253, 186, 116, 0.45) 0%, transparent 35%),
-        linear-gradient(160deg, #dcfce7 0%, #bbf7d0 35%, #a7f3d0 70%, #fef9c3 100%);
+      background-color: #f4f7ec;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='220' viewBox='0 0 320 220'%3E%3Cg fill='none' stroke='%23d4e1c5' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M-20 40 C 60 10, 120 75, 200 45 C 260 22, 300 55, 340 35'/%3E%3Cpath d='M-20 62 C 60 32, 120 97, 200 67 C 260 44, 300 77, 340 57'/%3E%3Cpath d='M-20 84 C 60 54, 120 119, 200 89 C 260 66, 300 99, 340 79'/%3E%3Cpath d='M-20 155 C 55 125, 130 190, 215 155 C 275 130, 305 165, 340 148'/%3E%3Cpath d='M-20 177 C 55 147, 130 212, 215 177 C 275 152, 305 187, 340 170'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 320px 220px;
       min-height: 100vh;
       color: #14532d;
     }
@@ -127,16 +125,20 @@
 
     /* Tombol pilihan kelas */
     .class-btn-active {
-      background: linear-gradient(180deg, #16a34a 0%, #15803d 100%);
+      background: #1b5e43;
       color: #ffffff;
-      border-color: #166534;
-      box-shadow: 0 4px 0 #14532d;
+      border-color: #144933;
+      box-shadow: 0 3px 0 #0f3a28;
     }
     .class-btn-idle {
-      background: #ecfdf5;
-      color: #14532d;
-      border-color: #86efac;
-      box-shadow: 0 3px 0 #bbf7d0;
+      background: #f8fbf7;
+      color: #1b5e43;
+      border-color: #d7e5da;
+      box-shadow: 0 2px 0 #e5efe7;
+    }
+    .class-btn-idle:hover {
+      background: #eef6f0;
+      border-color: #b7d3be;
     }
 
     /* Tab Mode Edit Guru */
@@ -201,360 +203,379 @@
   </div>
 
   <!-- ================= HALAMAN AWAL (START SCREEN) ================= -->
-  <div id="startScreen" class="w-full max-w-lg glass-card rounded-3xl p-5 sm:p-7 text-center relative overflow-hidden">
-    <!-- Bar atas: Badge & Tombol Mode Guru -->
-    <div class="flex items-center justify-between gap-2 mb-3">
-      <div class="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-800 border border-emerald-300 px-3 py-1 rounded-full text-xs font-bold shadow-sm">
-        <span>🇮🇩</span> <span>IPAS Kelas VI MI</span>
+  <div id="startScreen" class="w-full max-w-[540px] bg-white rounded-[28px] overflow-hidden shadow-[0_24px_60px_-15px_rgba(27,94,67,0.22)] border border-[#e3ece2] relative">
+    <!-- Header Hijau Hutan Tua (#1b5e43) -->
+    <div class="bg-[#1b5e43] px-6 sm:px-7 pt-5 pb-6 relative overflow-hidden">
+      <!-- Lingkaran bukit halus di latar belakang header -->
+      <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 540 240" preserveAspectRatio="none">
+        <path d="M220 240 Q320 90 430 140 Q495 168 540 120 L540 240 Z" fill="#17523a" opacity="0.85"/>
+        <path d="M120 240 Q260 155 400 185 Q480 202 540 165 L540 240 Z" fill="#134732" opacity="0.9"/>
+      </svg>
+
+      <!-- Baris Atas: Badge IPAS & Tombol Mode Guru -->
+      <div class="relative z-10 flex items-center justify-between gap-2 mb-5">
+        <div class="inline-flex items-center gap-1.5 bg-white text-[#1b5e43] px-3.5 py-1.5 rounded-full text-[11px] font-extrabold tracking-wide shadow-sm">
+          <span>🐾</span> <span>IPAS · KELAS VI MI</span>
+        </div>
+        <button id="btnOpenTeacherPin" type="button" class="inline-flex items-center gap-1.5 bg-[#2a6f53]/80 hover:bg-[#337e5f] text-white border border-white/25 px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer backdrop-blur-sm">
+          <span>✏️</span> <span>Mode Guru</span>
+        </button>
       </div>
-      <button id="btnOpenTeacherPin" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 px-3 py-1 rounded-full text-xs font-extrabold transition cursor-pointer shadow-sm">
-        <span>⚙️</span> <span>Mode Guru</span>
-      </button>
-    </div>
 
-    <div class="flex justify-center items-center gap-3 mb-1.5">
-      <span class="text-4xl animate-float">🚙</span>
-      <span class="text-4xl animate-float" style="animation-delay:0.3s">🔍</span>
-      <span class="text-4xl animate-float" style="animation-delay:0.6s">⭐</span>
-    </div>
+      <!-- Konten Header: Judul Kiri & Ilustrasi Jeep Kanan -->
+      <div class="relative z-10 flex items-end justify-between gap-3">
+        <div class="min-w-0 flex-1 pb-1">
+          <div class="text-[11px] font-extrabold tracking-[0.14em] text-[#a7f3d0] uppercase mb-1.5">
+            PETUALANGAN HUTAN
+          </div>
+          <h1 class="font-display text-[34px] sm:text-[42px] font-bold leading-[1.03] tracking-tight">
+            <span class="block text-white">Jejak Satwa</span>
+            <span class="block text-[#f6d26d]">Nusantara</span>
+          </h1>
+          <p class="mt-2.5 text-xs sm:text-[13px] font-semibold text-white/90 leading-snug max-w-[235px]">
+            Kemudikan jip, jawab kuis, dan temukan 10 satwa Nusantara!
+          </p>
+        </div>
 
-    <h1 class="font-display text-3xl sm:text-4xl font-bold text-emerald-900 leading-tight drop-shadow-sm">
-      Jejak Satwa <span class="text-amber-600">Nusantara</span>
-    </h1>
+        <!-- Ilustrasi SVG Kustom Mobil Jeep Kuning Oranye + Daun + Matahari -->
+        <div class="w-[155px] sm:w-[195px] shrink-0 -mr-2 -mb-2 select-none pointer-events-none">
+          <svg viewBox="0 0 220 155" class="w-full h-auto drop-shadow-md">
+            <!-- Matahari / Bulan kuning lembut -->
+            <circle cx="145" cy="40" r="24" fill="#d9c367" opacity="0.88"/>
+            <!-- Bintang kecil (+) -->
+            <path d="M52 34 v8 M48 38 h8" stroke="#f6d26d" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M188 64 v8 M184 68 h8" stroke="#f6d26d" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M22 68 v6 M19 71 h6" stroke="#a7f3d0" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
 
-    <!-- Kotak Petunjuk Bermain -->
-    <div class="mt-3 mb-4 text-left bg-emerald-50/90 border-2 border-emerald-200 rounded-2xl p-3.5 shadow-inner">
-      <div class="font-display font-bold text-sm text-emerald-900 flex items-center gap-1.5 mb-2">
-        <span>📖</span> <span>Petunjuk Bermain</span>
-      </div>
-      <ul class="space-y-1.5 text-xs sm:text-[13px] font-bold text-emerald-900/90 leading-snug">
-        <li class="flex items-start gap-2">
-          <span>🎮</span>
-          <span>Gerakkan Jeep dengan tombol <b>Panah / WASD</b>, <b>D-pad</b> di layar, atau <b>geser (swipe)</b> di HP.</span>
-        </li>
-        <li class="flex items-start gap-2">
-          <span>🔍</span>
-          <span>Kejar <b>Kaca Pembesar</b> untuk menjawab soal IPAS. Jika benar: <b class="text-emerald-700" id="guideMagPts">+150 poin</b>, <b>+1 gerbong</b>, &amp; buka <b>1 foto satwa asli</b> di panel samping!</span>
-        </li>
-        <li class="flex items-start gap-2">
-          <span>⭐</span>
-          <span>Ambil <b>Bintang</b> untuk bonus cepat <b class="text-amber-700" id="guideStarPts">+10 poin</b> tanpa soal &amp; tanpa menambah gerbong.</span>
-        </li>
-        <li class="flex items-start gap-2">
-          <span>🚧</span>
-          <span>Hati-hati pagar hutan &amp; gerbong sendiri agar waktu tidak berkurang <b>-5 detik</b>.</span>
-        </li>
-      </ul>
-    </div>
+            <!-- Garis lintasan putus-putus -->
+            <path d="M6 130 Q68 124 115 112" stroke="#a7f3d0" stroke-width="1.6" stroke-dasharray="4 5" fill="none" opacity="0.5"/>
 
-    <!-- Form Nama & Pilihan Kelas Cepat (VI-A, VI-B, VI-C) -->
-    <div class="space-y-3 text-left mb-4">
-      <div>
-        <label for="playerName" class="block text-xs font-extrabold uppercase tracking-wider text-emerald-800 mb-1 ml-1">Nama Lengkap Siswa</label>
-        <input id="playerName" type="text" maxlength="24" placeholder="Ketik nama lengkap kamu..."
-          class="w-full px-4 py-2.5 rounded-2xl border-2 border-emerald-200 bg-emerald-50/70 focus:bg-white focus:border-emerald-500 focus:outline-none text-emerald-950 font-bold shadow-inner transition" />
-      </div>
-      <div>
-        <label class="block text-xs font-extrabold uppercase tracking-wider text-emerald-800 mb-1.5 ml-1">Pilih Kelas</label>
-        <div class="grid grid-cols-3 gap-2" id="classSelector">
-          <button type="button" data-class="VI-A" class="class-btn class-btn-active py-2.5 rounded-2xl border-2 font-display font-bold text-base transition cursor-pointer">VI-A</button>
-          <button type="button" data-class="VI-B" class="class-btn class-btn-idle py-2.5 rounded-2xl border-2 font-display font-bold text-base transition cursor-pointer">VI-B</button>
-          <button type="button" data-class="VI-C" class="class-btn class-btn-idle py-2.5 rounded-2xl border-2 font-display font-bold text-base transition cursor-pointer">VI-C</button>
+            <!-- Daun-daun hijau di belakang jeep -->
+            <path d="M40 120 Q20 100 22 80 Q44 92 48 118 Z" fill="#5aa469"/>
+            <path d="M46 122 Q30 112 18 106 Q36 102 52 118 Z" fill="#7bc47f"/>
+            <path d="M168 118 Q186 96 202 88 Q194 112 174 122 Z" fill="#5aa469"/>
+            <path d="M174 122 Q196 112 212 112 Q196 124 176 128 Z" fill="#7bc47f"/>
+
+            <!-- Bayangan di bawah jeep -->
+            <ellipse cx="110" cy="126" rx="56" ry="7" fill="#0d3525" opacity="0.55"/>
+
+            <!-- Mobil Jeep Kuning Oranye -->
+            <g transform="rotate(-7 110 92)">
+              <!-- Roda belakang & depan (belakang) -->
+              <rect x="64" y="96" width="22" height="22" rx="11" fill="#23302b"/>
+              <circle cx="75" cy="107" r="5" fill="#9fb2aa"/>
+              <rect x="130" y="96" width="22" height="22" rx="11" fill="#23302b"/>
+              <circle cx="141" cy="107" r="5" fill="#9fb2aa"/>
+
+              <!-- Atap & kabin -->
+              <path d="M72 74 L84 52 C86 48 90 46 95 46 L126 46 C131 46 135 49 137 54 L144 74 Z" fill="#f5b342" stroke="#1f3b2e" stroke-width="2.5" stroke-linejoin="round"/>
+              <!-- Kaca belakang & depan -->
+              <path d="M84 72 L91 54 L110 54 L110 72 Z" fill="#fff7e2" stroke="#1f3b2e" stroke-width="2"/>
+              <path d="M115 54 L128 54 L135 72 L115 72 Z" fill="#fff7e2" stroke="#1f3b2e" stroke-width="2"/>
+
+              <!-- Bodi utama jeep -->
+              <rect x="58" y="72" width="104" height="32" rx="10" fill="#f39c2b" stroke="#1f3b2e" stroke-width="2.5"/>
+              <!-- Bumper kecil -->
+              <rect x="158" y="88" width="9" height="8" rx="3" fill="#23302b"/>
+              <rect x="53" y="88" width="9" height="8" rx="3" fill="#23302b"/>
+              <!-- Lampu depan & belakang -->
+              <circle cx="156" cy="81" r="4.5" fill="#fef08a" stroke="#1f3b2e" stroke-width="1.5"/>
+              <rect x="61" y="78" width="5" height="7" rx="2" fill="#e11d48"/>
+              <!-- Garis pintu -->
+              <path d="M112 72 L112 103" stroke="#1f3b2e" stroke-width="2"/>
+              <rect x="103" y="82" width="6" height="2.8" rx="1.4" fill="#1f3b2e"/>
+            </g>
+          </svg>
         </div>
       </div>
     </div>
 
-    <!-- Pesan error validasi (tanpa alert) -->
-    <p id="startError" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 mb-3"></p>
+    <!-- Tubuh Kartu: Putih / Krem Sangat Muda -->
+    <div class="bg-[#fcfdf9] px-5 sm:px-7 py-5 sm:py-6">
+      <!-- Kotak Petunjuk Bermain -->
+      <div class="bg-[#f1f8f2] border border-[#dcebd9] rounded-2xl p-4 mb-5">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h2 class="font-display font-bold text-base text-[#1b5e43]">Petunjuk Bermain</h2>
+          <span class="bg-[#faeed2] border border-[#ebd7ab] text-[#8a641b] text-[10px] font-extrabold tracking-wider uppercase px-2.5 py-1 rounded-full">
+            MISI 01
+          </span>
+        </div>
+        <ul class="space-y-2.5 text-xs sm:text-[13px] text-[#354c3f] leading-snug">
+          <li class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-[#e2f1e5] text-[#1b5e43] flex items-center justify-center text-xs shrink-0 mt-0.5">🎮</span>
+            <span><b class="text-[#163a2a]">Setir jip</b> dengan Panah, WASD, tombol arah, atau geser di HP.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-[#e0f2fe] text-[#0369a1] flex items-center justify-center text-xs shrink-0 mt-0.5">🔍</span>
+            <span><b class="text-[#163a2a]">Ambil kaca pembesar</b> untuk kuis. Jawaban benar: <b id="guideMagPts" class="text-[#1b5e43]">+150 poin</b>, satu gerbong, dan satu potret satwa.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-[#fef3c7] text-[#b45309] flex items-center justify-center text-xs shrink-0 mt-0.5">⭐</span>
+            <span><b class="text-[#163a2a]">Kumpulkan bintang</b> untuk <b id="guideStarPts" class="text-[#1b5e43]">+10 poin</b> tanpa soal.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-[#ffe4e6] text-[#be123c] flex items-center justify-center text-xs shrink-0 mt-0.5">🚧</span>
+            <span><b class="text-[#163a2a]">Hindari pagar dan gerbong.</b> Menabrak mengurangi waktu 5 detik.</span>
+          </li>
+        </ul>
+      </div>
 
-    <!-- Tombol Aksi -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-      <button id="btnStart" class="btn-3d btn-green w-full py-3 rounded-2xl text-white font-display text-lg font-bold tracking-wide flex items-center justify-center gap-2 cursor-pointer">
-        <span>Mulai Bermain</span> <span>▶</span>
-      </button>
-      <button id="btnOpenLeaderboardStart" class="btn-3d btn-amber w-full py-3 rounded-2xl text-amber-950 font-display text-base font-bold flex items-center justify-center gap-2 cursor-pointer">
-        <span>🏆</span> <span>Papan Peringkat</span>
-      </button>
+      <!-- Form Nama & Pilihan Kelas -->
+      <div class="space-y-3.5 text-left mb-5">
+        <div>
+          <label for="playerName" class="block text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#4c6656] mb-1.5 ml-0.5">NAMA PEMAIN</label>
+          <input id="playerName" type="text" maxlength="24" placeholder="Ketik nama lengkap kamu..."
+            class="w-full px-4 py-2.5 rounded-xl border border-[#d6e4d8] bg-white focus:border-[#1b5e43] focus:ring-2 focus:ring-[#1b5e43]/15 focus:outline-none text-[#163a2a] font-bold text-sm transition" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#4c6656] mb-1.5 ml-0.5">PILIH KELAS</label>
+          <div class="grid grid-cols-3 gap-2.5" id="classSelector">
+            <button type="button" data-class="VI-A" class="class-btn class-btn-active py-2.5 rounded-xl border font-display font-bold text-sm transition cursor-pointer">VI-A</button>
+            <button type="button" data-class="VI-B" class="class-btn class-btn-idle py-2.5 rounded-xl border font-display font-bold text-sm transition cursor-pointer">VI-B</button>
+            <button type="button" data-class="VI-C" class="class-btn class-btn-idle py-2.5 rounded-xl border font-display font-bold text-sm transition cursor-pointer">VI-C</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pesan error validasi (tanpa alert) -->
+      <p id="startError" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 mb-3"></p>
+
+      <!-- 2 Tombol Aksi Sejajar -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button id="btnStart" type="button" class="w-full py-3 rounded-xl bg-[#1b5e43] hover:bg-[#154d36] active:translate-y-0.5 text-white font-display text-base font-bold tracking-wide shadow-[0_4px_0_#113c2a] flex items-center justify-center gap-2 transition cursor-pointer">
+          <span>Mulai Bermain</span> <span>→</span>
+        </button>
+        <button id="btnOpenLeaderboardStart" type="button" class="w-full py-3 rounded-xl bg-[#f7d87c] hover:bg-[#f2cc5f] active:translate-y-0.5 text-[#3b2f0b] font-display text-base font-bold shadow-[0_4px_0_#d7b24b] flex items-center justify-center gap-2 transition cursor-pointer">
+          <span>🏆</span> <span>Papan Peringkat</span>
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- ================= LAYAR PERMAINAN (2 KOLOM: ARENA + PANEL KOLEKSI SATWA) ================= -->
-  <div id="gameScreen" class="hidden w-full max-w-5xl flex flex-col gap-2.5 sm:gap-3">
-
-    <!-- Bar HUD Atas -->
-    <div class="w-full glass-card rounded-2xl px-3 py-2 sm:px-4 sm:py-2.5 flex flex-wrap items-center justify-between gap-2">
-      <!-- Info Pemain -->
-      <div class="flex items-center gap-2 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center text-lg shadow-sm shrink-0">🚙</div>
-        <div class="leading-tight min-w-0">
-          <div id="hudName" class="font-display font-bold text-sm sm:text-base text-emerald-950 truncate max-w-[120px] sm:max-w-[170px]">Siswa</div>
-          <div class="text-[11px] font-bold text-emerald-700">Kelas: <span id="hudRoom" class="bg-emerald-100 px-1.5 py-0.5 rounded-md">VI-A</span></div>
+  <!-- ================= LAYAR PERMAINAN (GAME SCREEN) ================= -->
+  <div id="gameScreen" class="hidden w-full max-w-[1040px] flex flex-col items-center gap-3 py-2">
+    <!-- HUD Bar Atas -->
+    <div class="glass-card w-full rounded-2xl px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-[#1b5e43] text-white flex items-center justify-center text-lg shadow-sm shrink-0">🚙</div>
+        <div class="min-w-0">
+          <div id="hudName" class="font-display font-bold text-sm sm:text-base text-emerald-950 truncate">Pemain</div>
+          <div class="text-[11px] font-bold text-emerald-700">Kelas: <span id="hudRoom" class="bg-emerald-100 text-emerald-900 px-1.5 py-0.5 rounded-md font-extrabold">VI-A</span></div>
         </div>
       </div>
 
-      <!-- Statistik Utama -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <div class="bg-amber-50 border-2 border-amber-200 rounded-xl px-2.5 py-1 text-center shadow-sm">
-          <div class="text-[10px] font-extrabold text-amber-700 uppercase leading-none">Skor</div>
+      <div class="flex items-center gap-2">
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-xl px-2.5 py-1 text-center min-w-[64px]">
+          <div class="text-[9px] font-extrabold uppercase text-amber-700 leading-none">Skor</div>
           <div id="hudScore" class="font-display font-bold text-base sm:text-lg text-amber-900 leading-tight">0</div>
         </div>
-        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-xl px-2.5 py-1 text-center shadow-sm">
-          <div class="text-[10px] font-extrabold text-emerald-700 uppercase leading-none">Satwa</div>
+        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-xl px-2.5 py-1 text-center min-w-[64px]">
+          <div class="text-[9px] font-extrabold uppercase text-emerald-700 leading-none">Satwa</div>
           <div id="hudAnimals" class="font-display font-bold text-base sm:text-lg text-emerald-900 leading-tight">0/10</div>
         </div>
-        <div id="timerBox" class="bg-sky-50 border-2 border-sky-200 rounded-xl px-2.5 py-1 text-center shadow-sm">
-          <div class="text-[10px] font-extrabold text-sky-700 uppercase leading-none">Waktu</div>
+        <div id="timerBox" class="bg-sky-50 border-2 border-sky-200 rounded-xl px-2.5 py-1 text-center min-w-[70px] transition-colors">
+          <div class="text-[9px] font-extrabold uppercase text-sky-700 leading-none">Waktu</div>
           <div id="hudTimer" class="font-display font-bold text-base sm:text-lg text-sky-900 leading-tight">03:00</div>
         </div>
       </div>
 
-      <!-- Tombol sudut: Suara, Rank & Menu -->
       <div class="flex items-center gap-1.5">
-        <button id="btnToggleSound" title="Matikan/Nyalakan Suara" class="btn-3d bg-white hover:bg-emerald-50 border-2 border-emerald-200 px-2.5 py-1.5 rounded-xl text-sm font-extrabold text-emerald-900 flex items-center gap-1 cursor-pointer shadow-sm">
+        <button id="btnToggleSound" type="button" title="Suara" class="btn-3d bg-white border-2 border-emerald-200 hover:bg-emerald-50 rounded-xl px-2.5 py-1.5 text-sm font-bold cursor-pointer">
           <span id="soundIcon">🔊</span>
         </button>
-        <button id="btnLeaderboardGame" title="Papan Peringkat" class="btn-3d btn-sky px-2.5 py-1.5 rounded-xl text-xs font-extrabold text-white flex items-center gap-1 cursor-pointer">
-          <span>🏆</span> <span class="hidden sm:inline">Rank</span>
+        <button id="btnLeaderboardGame" type="button" class="btn-3d btn-sky rounded-xl px-3 py-1.5 text-white font-display text-xs sm:text-sm font-bold cursor-pointer">
+          🏆 Rank
         </button>
-        <button id="btnBackToMenu" title="Kembali ke Menu Awal" class="btn-3d bg-white hover:bg-rose-50 border-2 border-rose-200 px-2.5 py-1.5 rounded-xl text-xs font-extrabold text-rose-700 flex items-center gap-1 cursor-pointer shadow-sm">
-          <span>🏠</span> <span class="hidden sm:inline">Menu</span>
+        <button id="btnBackToMenu" type="button" class="btn-3d bg-white border-2 border-slate-200 hover:bg-slate-50 rounded-xl px-2.5 py-1.5 text-slate-700 font-display text-xs sm:text-sm font-bold cursor-pointer">
+          ← Menu
         </button>
       </div>
     </div>
 
-    <!-- Layout 2 Kolom (Desktop: Arena Kiri + Koleksi Kanan; Mobile: Bertumpuk Rapi) -->
-    <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-start">
+    <!-- Banner Status / Toast -->
+    <div id="toastBanner" class="w-full max-w-2xl text-center bg-white/95 border-2 border-emerald-200 rounded-full px-4 py-1.5 text-xs sm:text-sm font-extrabold text-emerald-900 shadow-sm">
+      Cari 🔍 Kaca Pembesar untuk membuka potret Satwa Nusantara!
+    </div>
 
-      <!-- KOLOM KIRI: ARENA PERMAINAN + KONTROL -->
-      <div class="lg:col-span-7 flex flex-col items-center gap-2.5 w-full">
-        <!-- Banner Status / Notifikasi Singkat -->
-        <div id="toastBanner" class="w-full max-w-[520px] min-h-[28px] flex items-center justify-center text-center text-xs sm:text-sm font-extrabold text-emerald-900 bg-white/85 px-4 py-1 rounded-full border border-emerald-200 shadow-sm">
-          Cari 🔍 Kaca Pembesar untuk membuka 10 foto Satwa Nusantara!
-        </div>
-
-        <!-- Bingkai Kayu 3D Arena Permainan -->
-        <div class="arena-frame rounded-2xl p-2 sm:p-2.5 w-full max-w-[520px] relative">
-          <div class="arena-inner rounded-xl p-1 relative overflow-hidden">
-            <div id="canvasWrapper" class="w-full aspect-square relative">
-              <canvas id="gameCanvas"></canvas>
-            </div>
+    <!-- Layout 2 Kolom: Arena Kiri + Panel Koleksi Satwa Kanan -->
+    <div class="w-full grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_310px] gap-4 items-start">
+      <!-- Kolom Kiri: Arena & Kontrol D-Pad -->
+      <div class="flex flex-col items-center gap-3 w-full">
+        <div class="arena-frame w-full max-w-[560px] rounded-[24px] p-2.5 sm:p-3">
+          <div id="canvasWrapper" class="arena-inner w-full aspect-square rounded-2xl p-1">
+            <canvas id="gameCanvas"></canvas>
           </div>
         </div>
 
-        <!-- Kontrol Virtual D-Pad -->
-        <div class="w-full max-w-[520px] flex items-center justify-between gap-3 px-1">
-          <div class="hidden sm:flex flex-col text-xs font-bold text-emerald-900/85 bg-white/80 rounded-2xl px-3.5 py-2 border border-emerald-200 shadow-sm">
-            <span>⌨️ Kontrol: <b>Panah</b> / <b>WASD</b></span>
-            <span>📱 HP: <b>Geser (Swipe)</b> / Tombol Arah</span>
-          </div>
-
-          <div class="grid grid-cols-3 gap-1.5 mx-auto sm:mx-0">
-            <div></div>
-            <button id="btnUp" aria-label="Atas" class="dpad-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center text-xl font-bold cursor-pointer">▲</button>
-            <div></div>
-            <button id="btnLeft" aria-label="Kiri" class="dpad-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center text-xl font-bold cursor-pointer">◀</button>
-            <button id="btnDown" aria-label="Bawah" class="dpad-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center text-xl font-bold cursor-pointer">▼</button>
-            <button id="btnRight" aria-label="Kanan" class="dpad-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center text-xl font-bold cursor-pointer">▶</button>
-          </div>
+        <!-- Kontrol D-Pad -->
+        <div class="grid grid-cols-3 gap-2 w-44 sm:w-48 select-none">
+          <div></div>
+          <button id="btnUp" type="button" class="dpad-btn h-12 rounded-2xl font-bold text-xl flex items-center justify-center cursor-pointer" aria-label="Atas">▲</button>
+          <div></div>
+          <button id="btnLeft" type="button" class="dpad-btn h-12 rounded-2xl font-bold text-xl flex items-center justify-center cursor-pointer" aria-label="Kiri">◀</button>
+          <button id="btnDown" type="button" class="dpad-btn h-12 rounded-2xl font-bold text-xl flex items-center justify-center cursor-pointer" aria-label="Bawah">▼</button>
+          <button id="btnRight" type="button" class="dpad-btn h-12 rounded-2xl font-bold text-xl flex items-center justify-center cursor-pointer" aria-label="Kanan">▶</button>
         </div>
       </div>
 
-      <!-- KOLOM KANAN: PANEL SAMPING KOLEKSI SATWA (GRID 2x5 LANGSUNG TERLIHAT) -->
-      <aside class="lg:col-span-5 w-full glass-card rounded-3xl p-3.5 sm:p-4 flex flex-col gap-2.5">
-        <div class="flex items-center justify-between border-b-2 border-emerald-100 pb-2">
+      <!-- Kolom Kanan: Panel Koleksi Satwa Real-Time -->
+      <aside class="glass-card w-full rounded-3xl p-3.5 sm:p-4">
+        <div class="flex items-center justify-between gap-2 mb-2">
           <div>
-            <h2 class="font-display text-lg sm:text-xl font-bold text-emerald-950 flex items-center gap-1.5 leading-tight">
-              <span>🐾</span> <span>Koleksi Satwa (<span id="sideCount">0</span>/10)</span>
-            </h2>
-            <p class="text-[11px] font-bold text-emerald-700">Klik kartu yang terbuka untuk detailnya</p>
+            <h3 class="font-display font-bold text-base text-emerald-950 leading-tight">Koleksi Satwa</h3>
+            <p class="text-[11px] font-bold text-emerald-700"><span id="sideCount">0</span>/10 satwa terbuka</p>
           </div>
-          <span id="sideProgressBadge" class="bg-amber-100 border border-amber-300 text-amber-900 font-display font-bold text-xs px-2.5 py-1 rounded-full">0%</span>
+          <span id="sideProgressBadge" class="bg-amber-100 border border-amber-300 text-amber-900 font-display font-bold text-xs px-2.5 py-0.5 rounded-full">0%</span>
         </div>
-
-        <!-- Bar Progres -->
-        <div class="w-full h-2.5 bg-emerald-100 rounded-full overflow-hidden border border-emerald-200">
-          <div id="sideProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-amber-400 transition-all duration-500 rounded-full" style="width: 0%"></div>
+        <div class="w-full h-2.5 bg-emerald-100 rounded-full overflow-hidden mb-3 border border-emerald-200">
+          <div id="sideProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-amber-400 transition-all duration-500" style="width:0%"></div>
         </div>
-
-        <!-- Grid 2x5 Kartu Satwa (Selalu Terlihat) -->
         <div id="sideCollectionGrid" class="grid grid-cols-2 gap-2"></div>
+        <p class="mt-2.5 text-[10px] font-bold text-emerald-700/80 text-center">Klik kartu satwa yang sudah terbuka untuk melihat faktanya.</p>
       </aside>
     </div>
   </div>
 
-  <!-- ================= MODAL SOAL IPAS (KACA PEMBESAR) ================= -->
-  <div id="quizModal" class="hidden fixed inset-0 z-50 bg-emerald-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="glass-card w-full max-w-lg rounded-3xl p-5 sm:p-6 relative">
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <span class="inline-flex items-center gap-1.5 bg-amber-100 border border-amber-300 text-amber-900 px-3 py-1 rounded-full text-xs font-extrabold">
-          <span>🔍</span> <span id="quizTopic">Soal IPAS</span>
-        </span>
-        <span id="quizRewardBadge" class="text-xs font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full">
-          Benar: +150 &amp; +1 Gerbong
-        </span>
+  <!-- ================= MODAL KUIS IPAS ================= -->
+  <div id="quizModal" class="hidden fixed inset-0 z-50 bg-emerald-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="glass-card w-full max-w-lg rounded-3xl p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span id="quizTopic" class="bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-extrabold px-3 py-1 rounded-full">Topik IPAS</span>
+        <span id="quizRewardBadge" class="bg-amber-100 border border-amber-300 text-amber-900 text-xs font-extrabold px-3 py-1 rounded-full">Benar: +150 &amp; +1 Gerbong</span>
       </div>
-
-      <h3 id="quizQuestion" class="font-display text-lg sm:text-xl font-bold text-emerald-950 leading-snug mb-4">
-        Pertanyaan muncul di sini...
-      </h3>
-
-      <div id="quizOptions" class="grid grid-cols-1 gap-2.5 mb-4"></div>
-
-      <div id="quizFeedback" class="hidden rounded-2xl p-3.5 border-2 text-sm font-bold mb-3"></div>
-
-      <button id="btnQuizContinue" class="hidden btn-3d btn-green w-full py-3 rounded-2xl text-white font-display font-bold text-lg cursor-pointer">
+      <h3 id="quizQuestion" class="font-display text-lg sm:text-xl font-bold text-emerald-950 leading-snug mb-4">Pertanyaan</h3>
+      <div id="quizOptions" class="space-y-2.5 mb-4"></div>
+      <div id="quizFeedback" class="hidden"></div>
+      <button id="btnQuizContinue" type="button" class="hidden btn-3d btn-green w-full py-3 rounded-2xl text-white font-display font-bold text-base cursor-pointer">
         Lanjutkan Permainan ▶
       </button>
     </div>
   </div>
 
-  <!-- ================= MODAL DETAIL / SATWA BARU TERBUKA (FOTO ASLI) ================= -->
+  <!-- ================= MODAL DETAIL / REWARD SATWA ================= -->
   <div id="animalRewardModal" class="hidden fixed inset-0 z-50 bg-emerald-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="glass-card w-full max-w-sm rounded-3xl p-5 sm:p-6 text-center border-4 border-amber-300">
-      <div id="rewardBadgeTitle" class="inline-block bg-gradient-to-r from-amber-400 to-orange-400 text-white text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm mb-3">
+    <div class="glass-card w-full max-w-md max-h-[92vh] overflow-y-auto rounded-3xl p-5 text-center">
+      <div id="rewardBadgeTitle" class="inline-block bg-amber-100 border border-amber-300 text-amber-900 text-xs font-extrabold px-3 py-1 rounded-full mb-3">
         🎉 Satwa Nusantara Terungkap!
       </div>
-      <div class="w-full h-48 mx-auto rounded-2xl overflow-hidden shadow-lg border-4 border-white mb-3 bg-emerald-100 relative">
-        <img id="rewardImg" src="" alt="Foto Satwa" class="w-full h-full object-cover" />
+      <div class="w-full h-56 sm:h-64 rounded-2xl overflow-hidden border-2 border-emerald-200 bg-emerald-50 mb-3 shadow-sm flex items-center justify-center p-1">
+        <img id="rewardImg" alt="Satwa Nusantara" class="w-full h-full object-contain rounded-xl" />
       </div>
-      <h3 id="rewardName" class="font-display text-2xl font-bold text-emerald-950">Orangutan</h3>
-      <p id="rewardRegion" class="text-xs font-extrabold text-amber-700 bg-amber-100 inline-block px-3 py-0.5 rounded-full mt-1 mb-2.5">Kalimantan</p>
-      <p id="rewardFact" class="text-sm text-emerald-900 font-semibold leading-relaxed bg-emerald-50 border border-emerald-200 rounded-2xl p-3 mb-4">
-        Fakta satwa...
-      </p>
-      <button id="btnCloseReward" class="btn-3d btn-green w-full py-3 rounded-2xl text-white font-display font-bold text-lg cursor-pointer">
+      <h3 id="rewardName" class="font-display text-2xl font-bold text-emerald-950">Nama Satwa</h3>
+      <div class="inline-block bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-0.5 rounded-full mb-3" id="rewardRegion">Daerah Asal</div>
+
+      <div class="text-left bg-emerald-50 border border-emerald-200 rounded-2xl p-3 mb-2.5">
+        <div id="rewardIntroTitle" class="font-display font-bold text-sm text-emerald-900 mb-1">Kenalan yuk!</div>
+        <p id="rewardIntro" class="text-xs sm:text-[13px] font-semibold text-emerald-900/90 leading-relaxed"></p>
+      </div>
+      <div class="text-left bg-amber-50 border border-amber-200 rounded-2xl p-3 mb-4">
+        <div class="font-display font-bold text-sm text-amber-900 mb-1">Tahukah Kamu?</div>
+        <p id="rewardDidYouKnow" class="text-xs sm:text-[13px] font-semibold text-amber-950/90 leading-relaxed"></p>
+      </div>
+
+      <button id="btnCloseReward" type="button" class="btn-3d btn-green w-full py-3 rounded-2xl text-white font-display font-bold text-base cursor-pointer">
         Mantap! Lanjut Cari 🔍
       </button>
     </div>
   </div>
 
-  <!-- ================= MODAL PAPAN PERINGKAT FIREBASE ================= -->
-  <div id="leaderboardModal" class="hidden fixed inset-0 z-50 bg-emerald-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="glass-card w-full max-w-lg max-h-[86vh] rounded-3xl p-5 flex flex-col">
-      <div class="flex items-center justify-between border-b-2 border-emerald-100 pb-3 mb-3">
-        <div>
-          <h2 class="font-display text-xl sm:text-2xl font-bold text-emerald-950 flex items-center gap-2">
-            <span>🏆</span> <span>Papan Peringkat</span>
-          </h2>
-          <p class="text-xs font-bold text-emerald-700">Kelas: <span id="lbRoomLabel" class="bg-amber-100 text-amber-900 px-2 py-0.5 rounded-md">VI-A</span></p>
-        </div>
-        <button id="btnCloseLeaderboard" class="w-9 h-9 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-700 font-extrabold flex items-center justify-center cursor-pointer">✕</button>
+  <!-- ================= MODAL PAPAN PERINGKAT ================= -->
+  <div id="leaderboardModal" class="hidden fixed inset-0 z-50 bg-emerald-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="glass-card w-full max-w-md max-h-[90vh] flex flex-col rounded-3xl p-5">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <h3 class="font-display text-xl font-bold text-emerald-950">🏆 Papan Peringkat</h3>
+        <button id="btnCloseLeaderboard" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer">✕</button>
       </div>
-
-      <!-- Tombol Pilih Kelas di Papan Peringkat -->
       <div class="grid grid-cols-3 gap-2 mb-3">
-        <button type="button" data-lb-class="VI-A" class="lb-class-btn py-2 rounded-xl border-2 font-display font-bold text-sm cursor-pointer">VI-A</button>
-        <button type="button" data-lb-class="VI-B" class="lb-class-btn py-2 rounded-xl border-2 font-display font-bold text-sm cursor-pointer">VI-B</button>
-        <button type="button" data-lb-class="VI-C" class="lb-class-btn py-2 rounded-xl border-2 font-display font-bold text-sm cursor-pointer">VI-C</button>
+        <button type="button" data-lb-class="VI-A" class="lb-class-btn class-btn-active py-2 rounded-xl border-2 font-display font-bold text-sm cursor-pointer">VI-A</button>
+        <button type="button" data-lb-class="VI-B" class="lb-class-btn class-btn-idle py-2 rounded-xl border-2 font-display font-bold text-sm cursor-pointer">VI-B</button>
+        <button type="button" data-lb-class="VI-C" class="lb-class-btn class-btn-idle py-2 rounded-xl border-2 font-display font-bold text-sm cursor-pointer">VI-C</button>
       </div>
-
-      <div id="lbList" class="overflow-y-auto space-y-2 pr-1 min-h-[160px]">
-        <p class="text-center text-sm font-bold text-emerald-700 py-8">Memuat peringkat...</p>
-      </div>
+      <div class="text-xs font-extrabold text-emerald-800 mb-2">Menampilkan Kelas <span id="lbRoomLabel">VI-A</span></div>
+      <div id="lbList" class="space-y-2 overflow-y-auto max-h-80 pr-1"></div>
     </div>
   </div>
 
-  <!-- ================= MODAL PIN MODE EDIT GURU ================= -->
-  <div id="teacherPinModal" class="hidden fixed inset-0 z-50 bg-emerald-950/65 backdrop-blur-sm flex items-center justify-center p-3">
+  <!-- ================= MODAL PIN MODE GURU ================= -->
+  <div id="teacherPinModal" class="hidden fixed inset-0 z-50 bg-emerald-950/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-card w-full max-w-xs rounded-3xl p-5 text-center">
-      <div class="text-4xl mb-1">🔐</div>
-      <h3 class="font-display text-xl font-bold text-emerald-950">Mode Edit Guru</h3>
-      <p class="text-xs font-bold text-emerald-700 mb-3">Masukkan PIN Guru (default: <b>1234</b>)</p>
-      <input id="teacherPinInput" type="password" inputmode="numeric" maxlength="10" placeholder="PIN Guru"
-        class="w-full text-center tracking-widest text-lg px-4 py-2.5 rounded-2xl border-2 border-emerald-200 bg-emerald-50 font-extrabold focus:outline-none focus:border-emerald-500 mb-2" />
-      <p id="teacherPinError" class="hidden text-xs font-bold text-rose-600 mb-2">PIN salah, coba lagi!</p>
+      <div class="text-3xl mb-1">🔐</div>
+      <h3 class="font-display text-lg font-bold text-emerald-950 mb-1">PIN Mode Guru</h3>
+      <p class="text-xs font-semibold text-emerald-700 mb-3">PIN default: <b>1234</b></p>
+      <input id="teacherPinInput" type="password" inputmode="numeric" maxlength="10" placeholder="Masukkan PIN"
+        class="w-full px-3 py-2.5 rounded-xl border-2 border-emerald-200 text-center font-bold tracking-widest mb-2 focus:outline-none focus:border-emerald-500" />
+      <p id="teacherPinError" class="hidden text-xs font-bold text-rose-600 mb-2">PIN salah! Silakan coba lagi.</p>
       <div class="grid grid-cols-2 gap-2">
-        <button id="btnCancelPin" class="py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm cursor-pointer">Batal</button>
-        <button id="btnSubmitPin" class="btn-3d btn-green py-2.5 rounded-xl text-white font-display font-bold text-sm cursor-pointer">Masuk</button>
+        <button id="btnCancelPin" type="button" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-display font-bold text-sm cursor-pointer">Batal</button>
+        <button id="btnSubmitPin" type="button" class="btn-3d btn-green py-2.5 rounded-xl text-white font-display font-bold text-sm cursor-pointer">Masuk</button>
       </div>
     </div>
   </div>
 
-  <!-- ================= MODAL EDITOR GURU (4 TAB) ================= -->
+  <!-- ================= MODAL EDITOR MODE GURU ================= -->
   <div id="teacherModal" class="hidden fixed inset-0 z-50 bg-emerald-950/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
-    <div class="glass-card w-full max-w-3xl max-h-[92vh] rounded-3xl p-4 sm:p-6 flex flex-col">
-      <div class="flex items-center justify-between border-b-2 border-emerald-100 pb-3 mb-3">
-        <div>
-          <h2 class="font-display text-xl sm:text-2xl font-bold text-emerald-950 flex items-center gap-2">
-            <span>⚙️</span> <span>Mode Edit Guru</span>
-          </h2>
-          <p class="text-xs font-bold text-emerald-700">Semua perubahan tersimpan di perangkat (localStorage) &amp; langsung aktif.</p>
-        </div>
-        <button id="btnCloseTeacher" class="w-9 h-9 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-700 font-extrabold flex items-center justify-center cursor-pointer">✕</button>
+    <div class="glass-card w-full max-w-3xl max-h-[92vh] rounded-3xl p-4 sm:p-5 flex flex-col">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <h3 class="font-display text-xl font-bold text-emerald-950">✏️ Mode Edit Guru</h3>
+        <button id="btnCloseTeacher" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer">✕</button>
       </div>
 
-      <!-- Tab Navigasi -->
-      <div class="flex flex-wrap gap-2 mb-3">
-        <button type="button" data-tab="quizzes" class="teacher-tab tab-active px-3 py-2 rounded-xl border-2 text-xs sm:text-sm font-extrabold cursor-pointer">📝 Soal IPAS</button>
-        <button type="button" data-tab="animals" class="teacher-tab tab-idle px-3 py-2 rounded-xl border-2 text-xs sm:text-sm font-extrabold cursor-pointer">🐾 Foto &amp; Satwa</button>
-        <button type="button" data-tab="settings" class="teacher-tab tab-idle px-3 py-2 rounded-xl border-2 text-xs sm:text-sm font-extrabold cursor-pointer">⏱️ Pengaturan</button>
-        <button type="button" data-tab="resetrank" class="teacher-tab tab-idle px-3 py-2 rounded-xl border-2 text-xs sm:text-sm font-extrabold cursor-pointer">🗑️ Reset Rank</button>
+      <div class="flex flex-wrap gap-1.5 mb-3">
+        <button type="button" data-tab="quizzes" class="teacher-tab tab-active px-3 py-1.5 rounded-xl border-2 text-xs font-extrabold cursor-pointer">Soal IPAS</button>
+        <button type="button" data-tab="animals" class="teacher-tab tab-idle px-3 py-1.5 rounded-xl border-2 text-xs font-extrabold cursor-pointer">Foto &amp; Satwa</button>
+        <button type="button" data-tab="settings" class="teacher-tab tab-idle px-3 py-1.5 rounded-xl border-2 text-xs font-extrabold cursor-pointer">Pengaturan</button>
+        <button type="button" data-tab="resetrank" class="teacher-tab tab-idle px-3 py-1.5 rounded-xl border-2 text-xs font-extrabold cursor-pointer">Reset Rank</button>
       </div>
 
-      <div class="flex-1 overflow-y-auto pr-1 space-y-3 min-h-[260px]">
-        <!-- Tab 1: Soal IPAS -->
+      <div class="flex-1 overflow-y-auto pr-1 space-y-3">
         <div id="tabQuizzes" class="space-y-3">
-          <button type="button" id="btnAddQuiz" class="w-full py-2.5 rounded-xl border-2 border-dashed border-emerald-400 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-extrabold text-sm cursor-pointer">
-            ➕ Tambah Soal Baru
-          </button>
+          <button id="btnAddQuiz" type="button" class="btn-3d btn-amber px-4 py-2 rounded-xl text-amber-950 font-display font-bold text-xs cursor-pointer">+ Tambah Soal Baru</button>
           <div id="quizEditorList" class="space-y-3"></div>
         </div>
 
-        <!-- Tab 2: Foto & Satwa -->
         <div id="tabAnimals" class="hidden space-y-3"></div>
 
-        <!-- Tab 3: Pengaturan Game -->
-        <div id="tabSettings" class="hidden">
-          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-extrabold text-emerald-800 mb-1">Durasi Timer (detik)</label>
-              <input id="setTimer" type="number" min="30" max="600" class="w-full px-3 py-2 rounded-xl border-2 border-emerald-200 bg-white font-bold" />
-            </div>
-            <div>
-              <label class="block text-xs font-extrabold text-emerald-800 mb-1">Poin Bintang (⭐)</label>
-              <input id="setStarPts" type="number" min="1" max="500" class="w-full px-3 py-2 rounded-xl border-2 border-emerald-200 bg-white font-bold" />
-            </div>
-            <div>
-              <label class="block text-xs font-extrabold text-emerald-800 mb-1">Poin Kaca Pembesar (🔍)</label>
-              <input id="setMagPts" type="number" min="10" max="1000" class="w-full px-3 py-2 rounded-xl border-2 border-emerald-200 bg-white font-bold" />
-            </div>
-            <div>
-              <label class="block text-xs font-extrabold text-emerald-800 mb-1">Ganti PIN Guru</label>
-              <input id="setTeacherPin" type="text" maxlength="10" class="w-full px-3 py-2 rounded-xl border-2 border-emerald-200 bg-white font-bold" />
-            </div>
+        <div id="tabSettings" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 bg-emerald-50/70 border-2 border-emerald-200 rounded-2xl p-4">
+          <div>
+            <label class="block text-xs font-extrabold text-emerald-900 mb-1">Durasi Timer (detik)</label>
+            <input id="setTimer" type="number" min="30" class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white font-bold text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-emerald-900 mb-1">Poin Bintang ⭐</label>
+            <input id="setStarPts" type="number" min="1" class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white font-bold text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-emerald-900 mb-1">Poin Kaca Pembesar 🔍</label>
+            <input id="setMagPts" type="number" min="10" class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white font-bold text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-emerald-900 mb-1">PIN Mode Guru</label>
+            <input id="setTeacherPin" type="text" maxlength="10" class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white font-bold text-sm" />
           </div>
         </div>
 
-        <!-- Tab 4: Reset Rank per Kelas -->
-        <div id="tabResetRank" class="hidden">
-          <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 space-y-3">
-            <p class="text-xs sm:text-sm font-bold text-rose-900">
-              Pilih kelas yang papan peringkatnya ingin dikosongkan. Tindakan ini menghapus data skor lokal dan Firebase untuk kelas yang dipilih.
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <button type="button" data-reset-class="VI-A" class="btn-reset-rank py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-display font-bold text-sm shadow cursor-pointer">🗑️ Reset VI-A</button>
-              <button type="button" data-reset-class="VI-B" class="btn-reset-rank py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-display font-bold text-sm shadow cursor-pointer">🗑️ Reset VI-B</button>
-              <button type="button" data-reset-class="VI-C" class="btn-reset-rank py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-display font-bold text-sm shadow cursor-pointer">🗑️ Reset VI-C</button>
-            </div>
-            <div id="resetConfirmBox" class="hidden bg-white border-2 border-rose-300 rounded-xl p-3 text-center space-y-2">
-              <p id="resetConfirmText" class="text-xs font-extrabold text-rose-800"></p>
-              <div class="flex justify-center gap-2">
-                <button type="button" id="btnCancelResetRank" class="px-4 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-extrabold cursor-pointer">Batal</button>
-                <button type="button" id="btnConfirmResetRank" class="px-4 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold cursor-pointer">Ya, Hapus Skor</button>
-              </div>
+        <div id="tabResetRank" class="hidden space-y-3 bg-rose-50/70 border-2 border-rose-200 rounded-2xl p-4">
+          <p class="text-xs font-bold text-rose-800">Pilih kelas yang papan peringkatnya ingin dikosongkan (online Firebase &amp; lokal):</p>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-reset-class="VI-A" class="btn-reset-rank py-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-display font-bold text-sm cursor-pointer">Reset VI-A</button>
+            <button type="button" data-reset-class="VI-B" class="btn-reset-rank py-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-display font-bold text-sm cursor-pointer">Reset VI-B</button>
+            <button type="button" data-reset-class="VI-C" class="btn-reset-rank py-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-display font-bold text-sm cursor-pointer">Reset VI-C</button>
+          </div>
+          <div id="resetConfirmBox" class="hidden bg-white border-2 border-rose-300 rounded-xl p-3 text-center space-y-2">
+            <p id="resetConfirmText" class="text-xs font-extrabold text-rose-900"></p>
+            <div class="flex justify-center gap-2">
+              <button id="btnCancelResetRank" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">Batal</button>
+              <button id="btnConfirmResetRank" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold cursor-pointer">Ya, Hapus</button>
             </div>
           </div>
         </div>
       </div>
 
-      <p id="teacherStatus" class="hidden text-xs font-extrabold text-center rounded-xl py-2 px-3 mt-3"></p>
-      <div class="flex flex-wrap items-center justify-between gap-2 border-t-2 border-emerald-100 pt-3 mt-3">
-        <button type="button" id="btnResetConfig" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold text-xs sm:text-sm cursor-pointer">
-          🔄 Reset Data ke Default
-        </button>
-        <button type="button" id="btnSaveTeacher" class="btn-3d btn-green px-5 py-2.5 rounded-xl text-white font-display font-bold text-sm sm:text-base cursor-pointer">
-          💾 Simpan Perubahan
-        </button>
+      <p id="teacherStatus" class="hidden"></p>
+
+      <div class="flex flex-wrap justify-between gap-2 mt-3 pt-3 border-t border-emerald-200">
+        <button id="btnResetConfig" type="button" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-display font-bold text-xs cursor-pointer">↺ Kembalikan Default</button>
+        <button id="btnSaveTeacher" type="button" class="btn-3d btn-green px-5 py-2 rounded-xl text-white font-display font-bold text-sm cursor-pointer">💾 Simpan Perubahan</button>
       </div>
     </div>
   </div>
@@ -608,7 +629,7 @@
     // 1. KONFIGURASI DEFAULT, DATA 10 SATWA ASLI & SOAL IPAS
     // =========================================================================
     const FIREBASE_DB_URL = "https://game-edukasi-siswa-default-rtdb.asia-southeast1.firebasedatabase.app";
-    const CONFIG_STORAGE_KEY = "jejak_satwa_nusantara_config_v3";
+    const CONFIG_STORAGE_KEY = "jejak_satwa_nusantara_config_v4";
     const LOCAL_LB_PREFIX = "jejak_satwa_lb_";
     const GRID_SIZE = 12;
     const MOVE_INTERVAL_MS = 230;
@@ -633,16 +654,116 @@
     }
 
     const DEFAULT_ANIMALS = [
-      { id: 0, name: "Orangutan", region: "Kalimantan", color: "#ea580c", emoji: "🦧", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Orang_Utan%2C_Semenggok_Forest_Reserve%2C_Sarawak%2C_Borneo%2C_Malaysia.JPG/640px-Orang_Utan%2C_Semenggok_Forest_Reserve%2C_Sarawak%2C_Borneo%2C_Malaysia.JPG", fact: "Kera besar cerdas berbulu oranye kemerahan yang menghabiskan sebagian besar hidupnya di atas pohon hutan hujan Kalimantan." },
-      { id: 1, name: "Harimau Sumatra", region: "Sumatra", color: "#d97706", emoji: "🐅", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Panthera_tigris_sumatran_subspecies.jpg/640px-Panthera_tigris_sumatran_subspecies.jpg", fact: "Satu-satunya subspesies harimau yang masih bertahan di Indonesia, memiliki loreng rapat dan mahir berenang." },
-      { id: 2, name: "Owa Jawa", region: "Jawa", color: "#64748b", emoji: "🐒", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Hylobates_moloch.jpg/640px-Hylobates_moloch.jpg", fact: "Primata lincah tanpa ekor dari hutan Jawa bagian barat yang terkenal dengan suara nyanyiannya di pagi hari." },
-      { id: 3, name: "Tarsius", region: "Sulawesi", color: "#854d0e", emoji: "👀", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Tarsius_tarsier_in_Tangkoko.jpg/640px-Tarsius_tarsier_in_Tangkoko.jpg", fact: "Primata mungil aktif di malam hari dengan mata sangat besar dan kemampuan memutar kepala hampir 180 derajat." },
-      { id: 4, name: "Komodo", region: "NTT", color: "#65a30d", emoji: "🦎", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Komodo_dragon_%28Varanus_komodoensis%29_2.jpg/640px-Komodo_dragon_%28Varanus_komodoensis%29_2.jpg", fact: "Kadal terbesar di dunia yang hanya hidup secara alami di Pulau Komodo, Rinca, Flores, dan sekitarnya." },
-      { id: 5, name: "Jalak Bali", region: "Bali", color: "#0284c7", emoji: "🕊️", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Leucopsar_rothschildi_-Bali_Bird_Park-8a.jpg/640px-Leucopsar_rothschildi_-Bali_Bird_Park-8a.jpg", fact: "Burung endemik Pulau Bali berbulu putih bersih dengan topeng biru cerah di sekitar mata dan jambul indah." },
-      { id: 6, name: "Maleo", region: "Sulawesi", color: "#7c3aed", emoji: "🐦", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Macrocephalon_maleo_-Bogani_Nani_Wartabone_National_Park-8.jpg/640px-Macrocephalon_maleo_-Bogani_Nani_Wartabone_National_Park-8.jpg", fact: "Burung unik asal Sulawesi yang mengubur telurnya di pasir hangat panas bumi dan tidak mengerami sendiri." },
-      { id: 7, name: "Bekantan", region: "Kalimantan", color: "#dc2626", emoji: "🐵", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Proboscis_monkey_%28Nasalis_larvatus%29_male_head_02.jpg/640px-Proboscis_monkey_%28Nasalis_larvatus%29_male_head_02.jpg", fact: "Monyet berhidung panjang dan besar khas Kalimantan yang sangat pandai berenang di sekitar hutan bakau." },
-      { id: 8, name: "Bangau Tongtong", region: "Rawa Nusantara", color: "#0d9488", emoji: "🦩", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Leptoptilos_javanicus_-Singapore_Zoo-8a.jpg/640px-Leptoptilos_javanicus_-Singapore_Zoo-8a.jpg", fact: "Burung air bertubuh besar berparuh kuat yang hidup di kawasan rawa dan hutan bakau Nusantara." },
-      { id: 9, name: "Babirusa", region: "Sulawesi", color: "#be185d", emoji: "🐗", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Babyrousa_babyrussa_portrait.jpg/640px-Babyrousa_babyrussa_portrait.jpg", fact: "Satwa khas Sulawesi yang terkenal dengan sepasang taring atas melengkung menembus moncong ke arah atas." }
+      {
+        id: 0,
+        name: "Orangutan",
+        region: "Kalimantan",
+        color: "#ea580c",
+        emoji: "🦧",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Orang_Utan%2C_Semenggok_Forest_Reserve%2C_Sarawak%2C_Borneo%2C_Malaysia.JPG/640px-Orang_Utan%2C_Semenggok_Forest_Reserve%2C_Sarawak%2C_Borneo%2C_Malaysia.JPG",
+        introTitle: "Kenalan dengan Orangutan yuk!",
+        intro: "Orangutan adalah hewan yang pandai memanjat pohon. Ia tinggal di hutan Kalimantan dan menghabiskan banyak waktunya di atas pohon.",
+        didYouKnow: "Orangutan membantu menumbuhkan pohon-pohon baru lho! Saat memakan buah, bijinya bisa ikut tersebar melalui kotorannya. Biji tersebut kemudian dapat tumbuh menjadi pohon baru. Karena itulah, orangutan dijuluki tukang kebun hutan."
+      },
+      {
+        id: 1,
+        name: "Harimau Sumatra",
+        region: "Sumatra",
+        color: "#d97706",
+        emoji: "🐅",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Panthera_tigris_sumatran_subspecies.jpg/640px-Panthera_tigris_sumatran_subspecies.jpg",
+        introTitle: "Kenalan dengan Harimau Sumatra yuk!",
+        intro: "Harimau Sumatra adalah harimau yang hidup di Pulau Sumatra. Ukuran tubuhnya lebih kecil dibandingkan jenis harimau lainnya dan bulunya berwarna lebih gelap.",
+        didYouKnow: "Setiap harimau Sumatra memiliki pola belang yang berbeda lho! Sama seperti sidik jari manusia, pola belang ini dapat membantu peneliti mengenali satu harimau dengan harimau lainnya."
+      },
+      {
+        id: 2,
+        name: "Owa Jawa",
+        region: "Jawa",
+        color: "#64748b",
+        emoji: "🐒",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Hylobates_moloch.jpg/640px-Hylobates_moloch.jpg",
+        introTitle: "Kenalan dengan Owa Jawa yuk!",
+        intro: "Owa Jawa adalah hewan sejenis kera yang hidup di hutan Pulau Jawa. Bulunya berwarna abu-abu keperakan dan ia tidak memiliki ekor lho!",
+        didYouKnow: "Lengan Owa Jawa lebih panjang daripada kakinya. Lengan panjang ini membantunya berayun dari satu pohon ke pohon lain dengan lincah!"
+      },
+      {
+        id: 3,
+        name: "Komodo",
+        region: "Nusa Tenggara Timur",
+        color: "#65a30d",
+        emoji: "🦎",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Komodo_dragon_%28Varanus_komodoensis%29_2.jpg/640px-Komodo_dragon_%28Varanus_komodoensis%29_2.jpg",
+        introTitle: "Kenalan dengan Komodo yuk!",
+        intro: "Komodo adalah kadal terbesar di dunia. Hewan ini hidup di beberapa pulau di Nusa Tenggara Timur.",
+        didYouKnow: "Komodo memiliki lidah bercabang yang membantunya mengenali bau. Dengan bantuan organ khusus di dalam mulutnya, komodo dapat mengetahui arah datangnya bau mangsa. Keren, ya!"
+      },
+      {
+        id: 4,
+        name: "Jalak Bali",
+        region: "Bali",
+        color: "#0284c7",
+        emoji: "🕊️",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Leucopsar_rothschildi_-Bali_Bird_Park-8a.jpg/640px-Leucopsar_rothschildi_-Bali_Bird_Park-8a.jpg",
+        introTitle: "Kenalan dengan Jalak Bali yuk!",
+        intro: "Jalak Bali adalah burung cantik yang memiliki bulu hampir seluruhnya berwarna putih. Ujung sayap dan ekornya berwarna hitam, serta memiliki jambul panjang di kepalanya.",
+        didYouKnow: "Kulit di sekitar mata Jalak Bali berwarna biru lho! Burung ini juga istimewa karena secara alami hanya ditemukan di Pulau Bali."
+      },
+      {
+        id: 5,
+        name: "Bekantan",
+        region: "Kalimantan",
+        color: "#dc2626",
+        emoji: "🐵",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Proboscis_monkey_%28Nasalis_larvatus%29_male_head_02.jpg/640px-Proboscis_monkey_%28Nasalis_larvatus%29_male_head_02.jpg",
+        introTitle: "Kenalan dengan Bekantan yuk!",
+        intro: "Bekantan adalah monyet khas Kalimantan yang mudah dikenali dari hidungnya yang besar dan panjang.",
+        didYouKnow: "Bekantan ternyata pandai berenang lho! Jari-jari kakinya memiliki selaput yang membantunya bergerak di air. Bahkan, bekantan mampu menyelam untuk menyeberangi sungai."
+      },
+      {
+        id: 6,
+        name: "Bangau Tongtong",
+        region: "Rawa Nusantara",
+        color: "#0d9488",
+        emoji: "🦩",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Leptoptilos_javanicus_-Singapore_Zoo-8a.jpg/640px-Leptoptilos_javanicus_-Singapore_Zoo-8a.jpg",
+        introTitle: "Kenalan dengan Bangau Tongtong yuk!",
+        intro: "Bangau Tongtong adalah burung berukuran besar yang sering ditemukan di daerah rawa dan lahan basah.",
+        didYouKnow: "Saat terbang, Bangau Tongtong melipat lehernya ke belakang. Bentuknya jadi terlihat berbeda dari banyak burung bangau lain yang terbang dengan leher lurus!"
+      },
+      {
+        id: 7,
+        name: "Tarsius",
+        region: "Sulawesi",
+        color: "#854d0e",
+        emoji: "👀",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Tarsius_tarsier_in_Tangkoko.jpg/640px-Tarsius_tarsier_in_Tangkoko.jpg",
+        introTitle: "Kenalan dengan Tarsius yuk!",
+        intro: "Tarsius adalah primata berukuran kecil yang aktif pada malam hari. Hewan ini dapat ditemukan di Sulawesi.",
+        didYouKnow: "Tarsius memiliki mata yang sangat besar, bahkan ukurannya lebih besar daripada otaknya! Tarsius juga bisa mengeluarkan suara ultrasonik, yaitu suara dengan frekuensi sangat tinggi yang tidak dapat didengar oleh telinga manusia."
+      },
+      {
+        id: 8,
+        name: "Maleo",
+        region: "Sulawesi",
+        color: "#7c3aed",
+        emoji: "🐦",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Macrocephalon_maleo_-Bogani_Nani_Wartabone_National_Park-8.jpg/640px-Macrocephalon_maleo_-Bogani_Nani_Wartabone_National_Park-8.jpg",
+        introTitle: "Kenalan dengan Burung Maleo yuk!",
+        intro: "Maleo adalah burung khas Sulawesi. Berbeda dari kebanyakan burung, maleo tidak mengerami telurnya dengan tubuhnya sendiri. Ia mengubur telurnya di dalam pasir atau tanah yang hangat.",
+        didYouKnow: "Telur maleo ukurannya sekitar 5–6 kali lebih besar daripada telur ayam lho! Panas matahari atau panas bumi membantu menghangatkan telur hingga menetas. Setelah keluar dari dalam tanah, anak maleo sudah mampu terbang."
+      },
+      {
+        id: 9,
+        name: "Babirusa",
+        region: "Sulawesi",
+        color: "#be185d",
+        emoji: "🐗",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Babyrousa_babyrussa_portrait.jpg/640px-Babyrousa_babyrussa_portrait.jpg",
+        introTitle: "Kenalan dengan Babirusa yuk!",
+        intro: "Babirusa adalah hewan liar sejenis babi yang hidup di Sulawesi dan beberapa pulau di sekitarnya. Hewan ini memiliki taring panjang yang melengkung ke atas sehingga terlihat seperti tanduk.",
+        didYouKnow: "Taring babirusa jantan memang terlihat kuat dan menyeramkan, tetapi sebenarnya cukup rapuh. Saat bertarung, babirusa jantan bisa berdiri dengan kedua kaki belakang dan saling mendorong menggunakan kaki depan, seperti sedang bertinju!"
+      }
     ];
 
     const DEFAULT_QUIZZES = [
@@ -837,10 +958,10 @@
         }
 
         const imgBox = document.createElement("div");
-        imgBox.className = "w-full h-16 sm:h-20 rounded-xl overflow-hidden mb-1 bg-slate-200 relative";
+        imgBox.className = "w-full h-20 sm:h-24 rounded-xl overflow-hidden mb-1 bg-emerald-50 relative flex items-center justify-center p-0.5";
 
         const img = document.createElement("img");
-        img.className = "w-full h-full object-cover " + (isUnlocked ? "" : "locked-animal-img");
+        img.className = "w-full h-full object-contain rounded-lg " + (isUnlocked ? "" : "locked-animal-img");
         img.alt = isUnlocked ? a.name : "Terkunci";
         img.onerror = () => { img.onerror = null; img.src = makeFallbackSvg(a.name, a.color); };
         img.src = a.img || makeFallbackSvg(a.name, a.color);
@@ -1473,7 +1594,9 @@
       imgEl.src = animal.img || makeFallbackSvg(animal.name, animal.color);
       document.getElementById("rewardName").textContent = animal.name;
       document.getElementById("rewardRegion").textContent = animal.region;
-      document.getElementById("rewardFact").textContent = animal.fact;
+      document.getElementById("rewardIntroTitle").textContent = animal.introTitle || `Kenalan dengan ${animal.name} yuk!`;
+      document.getElementById("rewardIntro").textContent = animal.intro || animal.fact || "";
+      document.getElementById("rewardDidYouKnow").textContent = animal.didYouKnow || "";
       document.getElementById("animalRewardModal").classList.remove("hidden");
     }
 
@@ -1522,7 +1645,7 @@
         card.className = "bg-emerald-50/70 border-2 border-emerald-200 rounded-2xl p-3 flex flex-col sm:flex-row gap-3";
 
         const preview = document.createElement("img");
-        preview.className = "w-full sm:w-28 h-28 rounded-xl object-cover border-2 border-white shadow-sm bg-slate-200 shrink-0";
+        preview.className = "w-full sm:w-28 h-28 rounded-xl object-contain border-2 border-white shadow-sm bg-emerald-50 shrink-0";
         preview.onerror = () => { preview.onerror = null; preview.src = makeFallbackSvg(a.name, a.color); };
         preview.src = a.img || makeFallbackSvg(a.name, a.color);
 
@@ -1533,7 +1656,9 @@
             <input type="text" data-animal-field="name" data-idx="${i}" value="${escapeAttr(a.name)}" placeholder="Nama Satwa" class="px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-white text-xs font-bold" />
             <input type="text" data-animal-field="region" data-idx="${i}" value="${escapeAttr(a.region)}" placeholder="Daerah Asal" class="px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-white text-xs font-bold" />
           </div>
-          <textarea rows="2" data-animal-field="fact" data-idx="${i}" placeholder="Deskripsi singkat satwa..." class="w-full px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-white text-xs font-semibold">${escapeHtml(a.fact)}</textarea>
+          <input type="text" data-animal-field="introTitle" data-idx="${i}" value="${escapeAttr(a.introTitle || ('Kenalan dengan ' + a.name + ' yuk!'))}" placeholder="Judul Perkenalan" class="w-full px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-white text-xs font-extrabold text-emerald-900" />
+          <textarea rows="2" data-animal-field="intro" data-idx="${i}" placeholder="Teks perkenalan satwa..." class="w-full px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-white text-xs font-semibold">${escapeHtml(a.intro || a.fact || '')}</textarea>
+          <textarea rows="2" data-animal-field="didYouKnow" data-idx="${i}" placeholder="Teks Tahukah Kamu?..." class="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 bg-amber-50/70 text-xs font-semibold">${escapeHtml(a.didYouKnow || '')}</textarea>
           <div class="flex flex-col sm:flex-row gap-2">
             <input type="text" data-animal-field="img" data-idx="${i}" value="${escapeAttr(a.img)}" placeholder="Tempel URL foto asli (https://...)" class="flex-1 px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-white text-xs font-semibold" />
             <label class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-500 text-amber-950 font-extrabold text-xs text-center cursor-pointer shrink-0">
