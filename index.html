@@ -6,7 +6,7 @@
   <title>Jejak Satwa Nusantara</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Fredoka (ceria & ramah anak) & Nunito (sangat terbaca) -->
+  <!-- Google Fonts: Fredoka & Nunito -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
@@ -27,8 +27,8 @@
       padding: 0;
       overflow-x: hidden;
       background:
-        radial-gradient(circle at 12% 18%, rgba(254, 240, 138, 0.62) 0%, transparent 32%),
-        radial-gradient(circle at 88% 15%, rgba(167, 243, 208, 0.62) 0%, transparent 34%),
+        radial-gradient(circle at 12% 18%, rgba(254, 240, 138, 0.65) 0%, transparent 32%),
+        radial-gradient(circle at 88% 15%, rgba(167, 243, 208, 0.65) 0%, transparent 34%),
         radial-gradient(circle at 80% 88%, rgba(253, 186, 116, 0.45) 0%, transparent 35%),
         linear-gradient(160deg, #dcfce7 0%, #bbf7d0 35%, #a7f3d0 70%, #fef9c3 100%);
       min-height: 100vh;
@@ -58,16 +58,15 @@
     .btn-3d {
       transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
     }
-    .btn-3d:active {
-      transform: translateY(3px);
-    }
+    .btn-3d:active { transform: translateY(3px); }
+
     .btn-green {
       background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
       box-shadow: 0 5px 0 #15803d, 0 10px 20px rgba(21, 128, 61, 0.28);
       border: 2px solid #86efac;
     }
     .btn-green:hover { filter: brightness(1.05); }
-    .btn-green:active { box-shadow: 0 2px 0 #15803d, 0 4px 10px rgba(21, 128, 61, 0.25); }
+    .btn-green:active { box-shadow: 0 2px 0 #15803d; }
 
     .btn-amber {
       background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
@@ -75,7 +74,7 @@
       border: 2px solid #fef08a;
     }
     .btn-amber:hover { filter: brightness(1.04); }
-    .btn-amber:active { box-shadow: 0 2px 0 #b45309, 0 4px 10px rgba(180, 83, 9, 0.25); }
+    .btn-amber:active { box-shadow: 0 2px 0 #b45309; }
 
     .btn-sky {
       background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
@@ -98,8 +97,17 @@
       0%, 100% { transform: translateY(0px) rotate(-1deg); }
       50% { transform: translateY(-7px) rotate(1deg); }
     }
-    .animate-float {
-      animation: floatSlow 3.6s ease-in-out infinite;
+    .animate-float { animation: floatSlow 3.6s ease-in-out infinite; }
+
+    /* Animasi pop/highlight untuk kartu satwa yang baru terbuka di panel samping */
+    @keyframes popHighlight {
+      0% { transform: scale(0.85); box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.9); }
+      50% { transform: scale(1.08); box-shadow: 0 0 0 10px rgba(251, 191, 36, 0.35); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+    }
+    .animate-pop-highlight {
+      animation: popHighlight 0.9s cubic-bezier(0.22, 1, 0.36, 1) 2;
+      border-color: #f59e0b !important;
     }
 
     /* D-Pad responsif */
@@ -144,7 +152,7 @@
     }
 
     /* Scrollbar halus */
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: #ecfdf5; border-radius: 999px; }
     ::-webkit-scrollbar-thumb { background: #86efac; border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: #4ade80; }
@@ -176,9 +184,9 @@
     }
 
     /* Efek blur/siluet satwa terkunci */
-    .locked-animal {
-      filter: blur(6px) grayscale(100%) brightness(0.55);
-      opacity: 0.65;
+    .locked-animal-img {
+      filter: blur(5px) grayscale(100%) brightness(0.45);
+      opacity: 0.5;
     }
   </style>
 </head>
@@ -226,7 +234,7 @@
         </li>
         <li class="flex items-start gap-2">
           <span>🔍</span>
-          <span>Kejar <b>Kaca Pembesar</b> untuk menjawab soal IPAS. Jika benar: <b class="text-emerald-700" id="guideMagPts">+150 poin</b>, <b>+1 gerbong</b>, &amp; buka <b>1 potret satwa asli</b>!</span>
+          <span>Kejar <b>Kaca Pembesar</b> untuk menjawab soal IPAS. Jika benar: <b class="text-emerald-700" id="guideMagPts">+150 poin</b>, <b>+1 gerbong</b>, &amp; buka <b>1 foto satwa asli</b> di panel samping!</span>
         </li>
         <li class="flex items-start gap-2">
           <span>⭐</span>
@@ -234,7 +242,7 @@
         </li>
         <li class="flex items-start gap-2">
           <span>🚧</span>
-          <span>Hindari pagar hutan &amp; gerbong sendiri agar waktu tidak berkurang <b>-5 detik</b>.</span>
+          <span>Hati-hati pagar hutan &amp; gerbong sendiri agar waktu tidak berkurang <b>-5 detik</b>.</span>
         </li>
       </ul>
     </div>
@@ -270,8 +278,8 @@
     </div>
   </div>
 
-  <!-- ================= LAYAR PERMAINAN (GAME SCREEN) ================= -->
-  <div id="gameScreen" class="hidden w-full max-w-2xl flex flex-col items-center gap-2.5 sm:gap-3">
+  <!-- ================= LAYAR PERMAINAN (2 KOLOM: ARENA + PANEL KOLEKSI SATWA) ================= -->
+  <div id="gameScreen" class="hidden w-full max-w-5xl flex flex-col gap-2.5 sm:gap-3">
 
     <!-- Bar HUD Atas -->
     <div class="w-full glass-card rounded-2xl px-3 py-2 sm:px-4 sm:py-2.5 flex flex-wrap items-center justify-between gap-2">
@@ -279,7 +287,7 @@
       <div class="flex items-center gap-2 min-w-0">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center text-lg shadow-sm shrink-0">🚙</div>
         <div class="leading-tight min-w-0">
-          <div id="hudName" class="font-display font-bold text-sm sm:text-base text-emerald-950 truncate max-w-[110px] sm:max-w-[150px]">Siswa</div>
+          <div id="hudName" class="font-display font-bold text-sm sm:text-base text-emerald-950 truncate max-w-[120px] sm:max-w-[170px]">Siswa</div>
           <div class="text-[11px] font-bold text-emerald-700">Kelas: <span id="hudRoom" class="bg-emerald-100 px-1.5 py-0.5 rounded-md">VI-A</span></div>
         </div>
       </div>
@@ -300,46 +308,77 @@
         </div>
       </div>
 
-      <!-- Tombol sudut: Album & Rank -->
+      <!-- Tombol sudut: Suara, Rank & Menu -->
       <div class="flex items-center gap-1.5">
-        <button id="btnAlbum" title="Album Koleksi Satwa" class="btn-3d btn-amber px-2.5 py-1.5 rounded-xl text-xs font-extrabold text-amber-950 flex items-center gap-1 cursor-pointer">
-          <span>🐾</span> <span class="hidden sm:inline">Album</span>
+        <button id="btnToggleSound" title="Matikan/Nyalakan Suara" class="btn-3d bg-white hover:bg-emerald-50 border-2 border-emerald-200 px-2.5 py-1.5 rounded-xl text-sm font-extrabold text-emerald-900 flex items-center gap-1 cursor-pointer shadow-sm">
+          <span id="soundIcon">🔊</span>
         </button>
         <button id="btnLeaderboardGame" title="Papan Peringkat" class="btn-3d btn-sky px-2.5 py-1.5 rounded-xl text-xs font-extrabold text-white flex items-center gap-1 cursor-pointer">
           <span>🏆</span> <span class="hidden sm:inline">Rank</span>
         </button>
+        <button id="btnBackToMenu" title="Kembali ke Menu Awal" class="btn-3d bg-white hover:bg-rose-50 border-2 border-rose-200 px-2.5 py-1.5 rounded-xl text-xs font-extrabold text-rose-700 flex items-center gap-1 cursor-pointer shadow-sm">
+          <span>🏠</span> <span class="hidden sm:inline">Menu</span>
+        </button>
       </div>
     </div>
 
-    <!-- Banner Status / Notifikasi Singkat -->
-    <div id="toastBanner" class="h-6 flex items-center justify-center text-xs sm:text-sm font-extrabold text-emerald-900 bg-white/85 px-4 rounded-full border border-emerald-200 shadow-sm">
-      Cari 🔍 Kaca Pembesar untuk membuka 10 potret Satwa Nusantara!
-    </div>
+    <!-- Layout 2 Kolom (Desktop: Arena Kiri + Koleksi Kanan; Mobile: Bertumpuk Rapi) -->
+    <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-start">
 
-    <!-- Bingkai Kayu 3D Arena Permainan -->
-    <div class="arena-frame rounded-2xl p-2 sm:p-2.5 w-full max-w-[520px] relative">
-      <div class="arena-inner rounded-xl p-1 relative overflow-hidden">
-        <div id="canvasWrapper" class="w-full aspect-square relative">
-          <canvas id="gameCanvas"></canvas>
+      <!-- KOLOM KIRI: ARENA PERMAINAN + KONTROL -->
+      <div class="lg:col-span-7 flex flex-col items-center gap-2.5 w-full">
+        <!-- Banner Status / Notifikasi Singkat -->
+        <div id="toastBanner" class="w-full max-w-[520px] min-h-[28px] flex items-center justify-center text-center text-xs sm:text-sm font-extrabold text-emerald-900 bg-white/85 px-4 py-1 rounded-full border border-emerald-200 shadow-sm">
+          Cari 🔍 Kaca Pembesar untuk membuka 10 foto Satwa Nusantara!
+        </div>
+
+        <!-- Bingkai Kayu 3D Arena Permainan -->
+        <div class="arena-frame rounded-2xl p-2 sm:p-2.5 w-full max-w-[520px] relative">
+          <div class="arena-inner rounded-xl p-1 relative overflow-hidden">
+            <div id="canvasWrapper" class="w-full aspect-square relative">
+              <canvas id="gameCanvas"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kontrol Virtual D-Pad -->
+        <div class="w-full max-w-[520px] flex items-center justify-between gap-3 px-1">
+          <div class="hidden sm:flex flex-col text-xs font-bold text-emerald-900/85 bg-white/80 rounded-2xl px-3.5 py-2 border border-emerald-200 shadow-sm">
+            <span>⌨️ Kontrol: <b>Panah</b> / <b>WASD</b></span>
+            <span>📱 HP: <b>Geser (Swipe)</b> / Tombol Arah</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5 mx-auto sm:mx-0">
+            <div></div>
+            <button id="btnUp" aria-label="Atas" class="dpad-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center text-xl font-bold cursor-pointer">▲</button>
+            <div></div>
+            <button id="btnLeft" aria-label="Kiri" class="dpad-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center text-xl font-bold cursor-pointer">◀</button>
+            <button id="btnDown" aria-label="Bawah" class="dpad-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center text-xl font-bold cursor-pointer">▼</button>
+            <button id="btnRight" aria-label="Kanan" class="dpad-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center text-xl font-bold cursor-pointer">▶</button>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- Kontrol Virtual D-Pad -->
-    <div class="w-full max-w-[520px] flex items-center justify-between gap-3 px-1">
-      <div class="hidden sm:flex flex-col text-xs font-bold text-emerald-900/80 bg-white/75 rounded-2xl px-3.5 py-2 border border-emerald-200">
-        <span>⌨️ Kontrol: <b>Panah</b> / <b>WASD</b></span>
-        <span>📱 HP: <b>Geser (Swipe)</b> / Tombol Arah</span>
-      </div>
+      <!-- KOLOM KANAN: PANEL SAMPING KOLEKSI SATWA (GRID 2x5 LANGSUNG TERLIHAT) -->
+      <aside class="lg:col-span-5 w-full glass-card rounded-3xl p-3.5 sm:p-4 flex flex-col gap-2.5">
+        <div class="flex items-center justify-between border-b-2 border-emerald-100 pb-2">
+          <div>
+            <h2 class="font-display text-lg sm:text-xl font-bold text-emerald-950 flex items-center gap-1.5 leading-tight">
+              <span>🐾</span> <span>Koleksi Satwa (<span id="sideCount">0</span>/10)</span>
+            </h2>
+            <p class="text-[11px] font-bold text-emerald-700">Klik kartu yang terbuka untuk detailnya</p>
+          </div>
+          <span id="sideProgressBadge" class="bg-amber-100 border border-amber-300 text-amber-900 font-display font-bold text-xs px-2.5 py-1 rounded-full">0%</span>
+        </div>
 
-      <div class="grid grid-cols-3 gap-1.5 mx-auto sm:mx-0">
-        <div></div>
-        <button id="btnUp" aria-label="Atas" class="dpad-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center text-xl font-bold cursor-pointer">▲</button>
-        <div></div>
-        <button id="btnLeft" aria-label="Kiri" class="dpad-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center text-xl font-bold cursor-pointer">◀</button>
-        <button id="btnDown" aria-label="Bawah" class="dpad-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center text-xl font-bold cursor-pointer">▼</button>
-        <button id="btnRight" aria-label="Kanan" class="dpad-btn w-12 h-12 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center text-xl font-bold cursor-pointer">▶</button>
-      </div>
+        <!-- Bar Progres -->
+        <div class="w-full h-2.5 bg-emerald-100 rounded-full overflow-hidden border border-emerald-200">
+          <div id="sideProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-amber-400 transition-all duration-500 rounded-full" style="width: 0%"></div>
+        </div>
+
+        <!-- Grid 2x5 Kartu Satwa (Selalu Terlihat) -->
+        <div id="sideCollectionGrid" class="grid grid-cols-2 gap-2"></div>
+      </aside>
     </div>
   </div>
 
@@ -369,10 +408,10 @@
     </div>
   </div>
 
-  <!-- ================= MODAL KARTU SATWA BARU TERBUKA (FOTO ASLI) ================= -->
+  <!-- ================= MODAL DETAIL / SATWA BARU TERBUKA (FOTO ASLI) ================= -->
   <div id="animalRewardModal" class="hidden fixed inset-0 z-50 bg-emerald-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="glass-card w-full max-w-sm rounded-3xl p-5 sm:p-6 text-center border-4 border-amber-300">
-      <div class="inline-block bg-gradient-to-r from-amber-400 to-orange-400 text-white text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm mb-3">
+      <div id="rewardBadgeTitle" class="inline-block bg-gradient-to-r from-amber-400 to-orange-400 text-white text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm mb-3">
         🎉 Satwa Nusantara Terungkap!
       </div>
       <div class="w-full h-48 mx-auto rounded-2xl overflow-hidden shadow-lg border-4 border-white mb-3 bg-emerald-100 relative">
@@ -386,22 +425,6 @@
       <button id="btnCloseReward" class="btn-3d btn-green w-full py-3 rounded-2xl text-white font-display font-bold text-lg cursor-pointer">
         Mantap! Lanjut Cari 🔍
       </button>
-    </div>
-  </div>
-
-  <!-- ================= MODAL ALBUM KOLEKSI 10 SATWA ================= -->
-  <div id="albumModal" class="hidden fixed inset-0 z-50 bg-emerald-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="glass-card w-full max-w-3xl max-h-[88vh] rounded-3xl p-5 flex flex-col">
-      <div class="flex items-center justify-between border-b-2 border-emerald-100 pb-3 mb-3">
-        <div>
-          <h2 class="font-display text-xl sm:text-2xl font-bold text-emerald-950 flex items-center gap-2">
-            <span>🐾</span> <span>Album Koleksi Satwa</span>
-          </h2>
-          <p class="text-xs font-bold text-emerald-700">Terkumpul: <span id="albumCount">0</span> / 10 Satwa</p>
-        </div>
-        <button id="btnCloseAlbum" class="w-9 h-9 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-700 font-extrabold flex items-center justify-center cursor-pointer">✕</button>
-      </div>
-      <div id="albumGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 overflow-y-auto pr-1"></div>
     </div>
   </div>
 
@@ -450,7 +473,6 @@
   <!-- ================= MODAL EDITOR GURU (4 TAB) ================= -->
   <div id="teacherModal" class="hidden fixed inset-0 z-50 bg-emerald-950/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
     <div class="glass-card w-full max-w-3xl max-h-[92vh] rounded-3xl p-4 sm:p-6 flex flex-col">
-      <!-- Header -->
       <div class="flex items-center justify-between border-b-2 border-emerald-100 pb-3 mb-3">
         <div>
           <h2 class="font-display text-xl sm:text-2xl font-bold text-emerald-950 flex items-center gap-2">
@@ -463,24 +485,23 @@
 
       <!-- Tab Navigasi -->
       <div class="flex flex-wrap gap-2 mb-3">
-        <button type="button" data-tab="animals" class="teacher-tab tab-active px-3 py-2 rounded-xl border-2 text-xs sm:text-sm font-extrabold cursor-pointer">🐾 Foto &amp; Satwa</button>
-        <button type="button" data-tab="quizzes" class="teacher-tab tab-idle px-3 py-2 rounded-xl border-2 text-xs sm:text-sm font-extrabold cursor-pointer">📝 Soal IPAS</button>
+        <button type="button" data-tab="quizzes" class="teacher-tab tab-active px-3 py-2 rounded-xl border-2 text-xs sm:text-sm font-extrabold cursor-pointer">📝 Soal IPAS</button>
+        <button type="button" data-tab="animals" class="teacher-tab tab-idle px-3 py-2 rounded-xl border-2 text-xs sm:text-sm font-extrabold cursor-pointer">🐾 Foto &amp; Satwa</button>
         <button type="button" data-tab="settings" class="teacher-tab tab-idle px-3 py-2 rounded-xl border-2 text-xs sm:text-sm font-extrabold cursor-pointer">⏱️ Pengaturan</button>
         <button type="button" data-tab="resetrank" class="teacher-tab tab-idle px-3 py-2 rounded-xl border-2 text-xs sm:text-sm font-extrabold cursor-pointer">🗑️ Reset Rank</button>
       </div>
 
-      <!-- Isi Tab (scrollable) -->
       <div class="flex-1 overflow-y-auto pr-1 space-y-3 min-h-[260px]">
-        <!-- Tab 1: Foto & Satwa -->
-        <div id="tabAnimals" class="space-y-3"></div>
-
-        <!-- Tab 2: Soal IPAS -->
-        <div id="tabQuizzes" class="hidden space-y-3">
+        <!-- Tab 1: Soal IPAS -->
+        <div id="tabQuizzes" class="space-y-3">
           <button type="button" id="btnAddQuiz" class="w-full py-2.5 rounded-xl border-2 border-dashed border-emerald-400 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-extrabold text-sm cursor-pointer">
             ➕ Tambah Soal Baru
           </button>
           <div id="quizEditorList" class="space-y-3"></div>
         </div>
+
+        <!-- Tab 2: Foto & Satwa -->
+        <div id="tabAnimals" class="hidden space-y-3"></div>
 
         <!-- Tab 3: Pengaturan Game -->
         <div id="tabSettings" class="hidden">
@@ -508,20 +529,13 @@
         <div id="tabResetRank" class="hidden">
           <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 space-y-3">
             <p class="text-xs sm:text-sm font-bold text-rose-900">
-              Pilih kelas yang papan peringkatnya ingin dikosongkan. Tindakan ini akan menghapus data skor lokal dan Firebase untuk kelas yang dipilih.
+              Pilih kelas yang papan peringkatnya ingin dikosongkan. Tindakan ini menghapus data skor lokal dan Firebase untuk kelas yang dipilih.
             </p>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <button type="button" data-reset-class="VI-A" class="btn-reset-rank py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-display font-bold text-sm shadow cursor-pointer">
-                🗑️ Reset Kelas VI-A
-              </button>
-              <button type="button" data-reset-class="VI-B" class="btn-reset-rank py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-display font-bold text-sm shadow cursor-pointer">
-                🗑️ Reset Kelas VI-B
-              </button>
-              <button type="button" data-reset-class="VI-C" class="btn-reset-rank py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-display font-bold text-sm shadow cursor-pointer">
-                🗑️ Reset Kelas VI-C
-              </button>
+              <button type="button" data-reset-class="VI-A" class="btn-reset-rank py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-display font-bold text-sm shadow cursor-pointer">🗑️ Reset VI-A</button>
+              <button type="button" data-reset-class="VI-B" class="btn-reset-rank py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-display font-bold text-sm shadow cursor-pointer">🗑️ Reset VI-B</button>
+              <button type="button" data-reset-class="VI-C" class="btn-reset-rank py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-display font-bold text-sm shadow cursor-pointer">🗑️ Reset VI-C</button>
             </div>
-            <!-- Konfirmasi inline (tanpa confirm()/alert()) -->
             <div id="resetConfirmBox" class="hidden bg-white border-2 border-rose-300 rounded-xl p-3 text-center space-y-2">
               <p id="resetConfirmText" class="text-xs font-extrabold text-rose-800"></p>
               <div class="flex justify-center gap-2">
@@ -533,7 +547,6 @@
         </div>
       </div>
 
-      <!-- Status & Tombol Simpan -->
       <p id="teacherStatus" class="hidden text-xs font-extrabold text-center rounded-xl py-2 px-3 mt-3"></p>
       <div class="flex flex-wrap items-center justify-between gap-2 border-t-2 border-emerald-100 pt-3 mt-3">
         <button type="button" id="btnResetConfig" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold text-xs sm:text-sm cursor-pointer">
@@ -592,27 +605,14 @@
 
   <script>
     // =========================================================================
-    // 1. KONFIGURASI FIREBASE & DATA DEFAULT
+    // 1. KONFIGURASI DEFAULT, DATA 10 SATWA ASLI & SOAL IPAS
     // =========================================================================
     const FIREBASE_DB_URL = "https://game-edukasi-siswa-default-rtdb.asia-southeast1.firebasedatabase.app";
-    const LOCAL_CONFIG_KEY = "jejak_satwa_config_v3";
-    const LOCAL_LB_PREFIX = "jejak_satwa_scores_v3_";
+    const CONFIG_STORAGE_KEY = "jejak_satwa_nusantara_config_v3";
+    const LOCAL_LB_PREFIX = "jejak_satwa_lb_";
     const GRID_SIZE = 12;
-    const STAR_COUNT = 3;
     const MOVE_INTERVAL_MS = 230;
-
-    // Fallback SVG data-URI apabila gambar Wikimedia/eksternal gagal dimuat
-    function makeFallbackSvg(name, color) {
-      const safe = (name || "Satwa").replace(/[<>&"']/g, "");
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
-        <rect width="400" height="300" fill="${color || '#10b981'}" fill-opacity="0.18"/>
-        <circle cx="200" cy="128" r="56" fill="${color || '#10b981'}" fill-opacity="0.35"/>
-        <text x="200" y="142" font-family="Arial,sans-serif" font-size="48" text-anchor="middle" fill="#14532d">🐾</text>
-        <text x="200" y="220" font-family="Arial,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#14532d">${safe}</text>
-        <text x="200" y="250" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#166534">Foto Offline</text>
-      </svg>`;
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-    }
+    const STAR_COUNT = 3;
 
     const DEFAULT_SETTINGS = {
       timerSec: 180,
@@ -621,66 +621,131 @@
       teacherPin: "1234"
     };
 
-    // 10 Satwa Nusantara dengan URL foto asli Wikimedia Commons
+    function makeFallbackSvg(name, color) {
+      const safe = String(name || "Satwa").replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+        <rect width="320" height="200" fill="${color || '#10b981'}"/>
+        <circle cx="160" cy="84" r="46" fill="rgba(255,255,255,0.28)"/>
+        <text x="160" y="96" font-size="44" text-anchor="middle">🐾</text>
+        <text x="160" y="160" font-family="sans-serif" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle">${safe}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
     const DEFAULT_ANIMALS = [
-      { id: 0, name: "Orangutan", region: "Kalimantan", color: "#f59e0b", emoji: "🦧", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Orang_Utan%2C_Semenggok_Forest_Reserve%2C_Sarawak%2C_Borneo%2C_Malaysia.JPG/640px-Orang_Utan%2C_Semenggok_Forest_Reserve%2C_Sarawak%2C_Borneo%2C_Malaysia.JPG", fact: "Kera besar cerdas berambut cokelat kemerahan yang banyak menghabiskan waktu di atas pohon hutan hujan Kalimantan." },
-      { id: 1, name: "Harimau Sumatra", region: "Sumatra", color: "#ea580c", emoji: "🐅", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Sumatran_Tiger_Berlin_Tierpark.jpg/640px-Sumatran_Tiger_Berlin_Tierpark.jpg", fact: "Satu-satunya subspesies harimau yang tersisa di Indonesia. Memiliki loreng tubuh lebih rapat untuk berkamuflase." },
-      { id: 2, name: "Owa Jawa", region: "Jawa", color: "#64748b", emoji: "🐒", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Hylobates_moloch.jpg/640px-Hylobates_moloch.jpg", fact: "Primata lincah tanpa ekor dari hutan Jawa bagian barat yang terkenal dengan suara nyanyiannya di pagi hari." },
-      { id: 3, name: "Tarsius", region: "Sulawesi", color: "#8b5cf6", emoji: "👁️‍🗨️", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Tarsius_tarsier.jpg/640px-Tarsius_tarsier.jpg", fact: "Primata mungil bermata sangat besar yang aktif pada malam hari dan mampu memutar kepalanya hingga 180 derajat." },
-      { id: 4, name: "Komodo", region: "NTT", color: "#65a30d", emoji: "🦎", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/202306_Varanus_komodoensis.jpg/640px-202306_Varanus_komodoensis.jpg", fact: "Kadal terbesar di dunia yang hanya hidup alami di Kepulauan Komodo, Nusa Tenggara Timur." },
-      { id: 5, name: "Jalak Bali", region: "Bali", color: "#0ea5e9", emoji: "🕊️", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Leucopsar_rothschildi_-Bali_Bird_Park-8a.jpg/640px-Leucopsar_rothschildi_-Bali_Bird_Park-8a.jpg", fact: "Burung berkicau cantik berbulu putih bersih dengan kelopak mata berwarna biru cerah khas Pulau Bali." },
-      { id: 6, name: "Maleo", region: "Sulawesi", color: "#ec4899", emoji: "🐦", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Macrocephalon_maleo_-_Maleo.jpg/640px-Macrocephalon_maleo_-_Maleo.jpg", fact: "Burung endemik Sulawesi yang unik karena mengerami telurnya menggunakan panas pasir pantai atau panas bumi." },
-      { id: 7, name: "Bekantan", region: "Kalimantan", color: "#d97706", emoji: "🐵", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Proboscis_Monkey_in_Borneo.jpg/640px-Proboscis_Monkey_in_Borneo.jpg", fact: "Monyet berhidung panjang dan besar yang merupakan maskot Kalimantan Selatan dan jago berenang." },
-      { id: 8, name: "Bangau Tongtong", region: "Rawa Nusantara", color: "#14b8a6", emoji: "🦩", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Lesser_adjutant_%28Leptoptilos_javanicus%29.jpg/640px-Lesser_adjutant_%28Leptoptilos_javanicus%29.jpg", fact: "Burung bangau besar berkepala hampir botak yang sering ditemukan di daerah rawa dan hutan mangrove Nusantara." },
-      { id: 9, name: "Babirusa", region: "Sulawesi", color: "#78716c", emoji: "🐗", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Babirusa_Babyrousa_babyrussa.jpg/640px-Babirusa_Babyrousa_babyrussa.jpg", fact: "Satwa unik dari Sulawesi yang memiliki taring melengkung panjang ke atas menyerupai tanduk." }
+      { id: 0, name: "Orangutan", region: "Kalimantan", color: "#ea580c", emoji: "🦧", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Orang_Utan%2C_Semenggok_Forest_Reserve%2C_Sarawak%2C_Borneo%2C_Malaysia.JPG/640px-Orang_Utan%2C_Semenggok_Forest_Reserve%2C_Sarawak%2C_Borneo%2C_Malaysia.JPG", fact: "Kera besar cerdas berbulu oranye kemerahan yang menghabiskan sebagian besar hidupnya di atas pohon hutan hujan Kalimantan." },
+      { id: 1, name: "Harimau Sumatra", region: "Sumatra", color: "#d97706", emoji: "🐅", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Panthera_tigris_sumatran_subspecies.jpg/640px-Panthera_tigris_sumatran_subspecies.jpg", fact: "Satu-satunya subspesies harimau yang masih bertahan di Indonesia, memiliki loreng rapat dan mahir berenang." },
+      { id: 2, name: "Owa Jawa", region: "Jawa", color: "#64748b", emoji: "🐒", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Hylobates_moloch.jpg/640px-Hylobates_moloch.jpg", fact: "Primata lincah tanpa ekor dari hutan Jawa bagian barat yang terkenal dengan suara nyanyiannya di pagi hari." },
+      { id: 3, name: "Tarsius", region: "Sulawesi", color: "#854d0e", emoji: "👀", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Tarsius_tarsier_in_Tangkoko.jpg/640px-Tarsius_tarsier_in_Tangkoko.jpg", fact: "Primata mungil aktif di malam hari dengan mata sangat besar dan kemampuan memutar kepala hampir 180 derajat." },
+      { id: 4, name: "Komodo", region: "NTT", color: "#65a30d", emoji: "🦎", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Komodo_dragon_%28Varanus_komodoensis%29_2.jpg/640px-Komodo_dragon_%28Varanus_komodoensis%29_2.jpg", fact: "Kadal terbesar di dunia yang hanya hidup secara alami di Pulau Komodo, Rinca, Flores, dan sekitarnya." },
+      { id: 5, name: "Jalak Bali", region: "Bali", color: "#0284c7", emoji: "🕊️", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Leucopsar_rothschildi_-Bali_Bird_Park-8a.jpg/640px-Leucopsar_rothschildi_-Bali_Bird_Park-8a.jpg", fact: "Burung endemik Pulau Bali berbulu putih bersih dengan topeng biru cerah di sekitar mata dan jambul indah." },
+      { id: 6, name: "Maleo", region: "Sulawesi", color: "#7c3aed", emoji: "🐦", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Macrocephalon_maleo_-Bogani_Nani_Wartabone_National_Park-8.jpg/640px-Macrocephalon_maleo_-Bogani_Nani_Wartabone_National_Park-8.jpg", fact: "Burung unik asal Sulawesi yang mengubur telurnya di pasir hangat panas bumi dan tidak mengerami sendiri." },
+      { id: 7, name: "Bekantan", region: "Kalimantan", color: "#dc2626", emoji: "🐵", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Proboscis_monkey_%28Nasalis_larvatus%29_male_head_02.jpg/640px-Proboscis_monkey_%28Nasalis_larvatus%29_male_head_02.jpg", fact: "Monyet berhidung panjang dan besar khas Kalimantan yang sangat pandai berenang di sekitar hutan bakau." },
+      { id: 8, name: "Bangau Tongtong", region: "Rawa Nusantara", color: "#0d9488", emoji: "🦩", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Leptoptilos_javanicus_-Singapore_Zoo-8a.jpg/640px-Leptoptilos_javanicus_-Singapore_Zoo-8a.jpg", fact: "Burung air bertubuh besar berparuh kuat yang hidup di kawasan rawa dan hutan bakau Nusantara." },
+      { id: 9, name: "Babirusa", region: "Sulawesi", color: "#be185d", emoji: "🐗", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Babyrousa_babyrussa_portrait.jpg/640px-Babyrousa_babyrussa_portrait.jpg", fact: "Satwa khas Sulawesi yang terkenal dengan sepasang taring atas melengkung menembus moncong ke arah atas." }
     ];
 
     const DEFAULT_QUIZZES = [
-      { topic: "Sistem Pencernaan", q: "Organ pencernaan manusia yang berfungsi menyerap sari-sari makanan ke dalam darah adalah...", options: ["Lambung", "Usus halus", "Usus besar", "Kerongkongan"], answer: 1 },
-      { topic: "Sistem Pencernaan", q: "Gerakan meremas dan mendorong makanan dari kerongkongan menuju lambung disebut gerak...", options: ["Refleks", "Peristaltik", "Volunter", "Sirkulasi"], answer: 1 },
-      { topic: "Sistem Pencernaan", q: "Enzim pepsin yang mengubah protein menjadi pepton terdapat di dalam...", options: ["Mulut", "Hati", "Lambung", "Pankreas"], answer: 2 },
-      { topic: "Sistem Pencernaan", q: "Fungsi utama usus besar dalam sistem pencernaan adalah...", options: ["Menyerap air dari sisa makanan", "Menghasilkan enzim amilase", "Menghancurkan lemak", "Mencerna protein"], answer: 0 },
-      { topic: "Sistem Pernapasan", q: "Tempat pertukaran oksigen (O₂) dan karbon dioksida (CO₂) di dalam paru-paru adalah...", options: ["Trakea", "Bronkus", "Alveolus", "Laring"], answer: 2 },
-      { topic: "Sistem Pernapasan", q: "Saat menarik napas (inspirasi), otot diafragma akan...", options: ["Melengkung ke atas", "Berkontraksi dan mendatar", "Berhenti bergerak", "Menyempit ke samping"], answer: 1 },
-      { topic: "Sistem Pernapasan", q: "Penyakit pernapasan akibat penyempitan saluran udara yang sering dipicu debu adalah...", options: ["Asma", "Maag", "Tifus", "Sariawan"], answer: 0 },
-      { topic: "Gizi Seimbang", q: "Zat gizi utama sebagai sumber energi terbesar bagi tubuh adalah...", options: ["Vitamin", "Karbohidrat", "Air", "Mineral"], answer: 1 },
-      { topic: "Gizi Seimbang", q: "Contoh makanan kaya protein untuk membantu pertumbuhan tubuh adalah...", options: ["Permen dan sirup", "Ikan, telur, dan tempe", "Keripik kentang", "Es teh manis"], answer: 1 },
-      { topic: "Gizi Seimbang", q: "Dalam pedoman 'Isi Piringku', separuh bagian piring sebaiknya diisi dengan...", options: ["Lauk pauk saja", "Makanan pokok saja", "Sayuran dan buah-buahan", "Camilan manis"], answer: 2 },
-      { topic: "Pahlawan Nasional", q: "Tokoh yang mendapat julukan Bapak Proklamator bersama Bung Hatta adalah...", options: ["Ir. Soekarno", "Ki Hajar Dewantara", "Pangeran Diponegoro", "Jenderal Sudirman"], answer: 0 },
-      { topic: "Pahlawan Nasional", q: "Bapak Pendidikan Nasional pendiri Taman Siswa adalah...", options: ["Tuanku Imam Bonjol", "Ki Hajar Dewantara", "R.A. Kartini", "Pattimura"], answer: 1 },
-      { topic: "Pahlawan Nasional", q: "Pahlawan wanita dari Jawa Tengah yang memperjuangkan pendidikan perempuan adalah...", options: ["Cut Nyak Dien", "Dewi Sartika", "R.A. Kartini", "Martha Christina"], answer: 2 },
-      { topic: "Pahlawan Nasional", q: "Pahlawan dari Maluku yang melawan Belanda di Benteng Duurstede adalah...", options: ["Sultan Hasanuddin", "Kapitan Pattimura", "Teuku Umar", "Sisingamangaraja XII"], answer: 1 }
+      { topic: "Sistem Pencernaan", q: "Di organ pencernaan manakah proses penyerapan sari-sari makanan paling banyak terjadi?", options: ["Lambung", "Usus halus", "Kerongkongan", "Usus besar"], answer: 1 },
+      { topic: "Sistem Pernapasan", q: "Bagian paru-paru tempat terjadinya pertukaran oksigen (O₂) dan karbon dioksida (CO₂) disebut...", options: ["Trakea", "Bronkus", "Alveolus", "Laring"], answer: 2 },
+      { topic: "Gizi Seimbang", q: "Zat gizi yang berfungsi sebagai sumber energi utama bagi tubuh untuk beraktivitas adalah...", options: ["Karbohidrat", "Vitamin", "Mineral", "Air"], answer: 0 },
+      { topic: "Sistem Pencernaan", q: "Gerakan meremas-remas dinding kerongkongan untuk mendorong makanan ke lambung disebut...", options: ["Gerak peristaltik", "Gerak difusi", "Gerak osmosis", "Gerak refleks"], answer: 0 },
+      { topic: "Gizi Seimbang", q: "Ikan, telur, tahu, dan tempe merupakan sumber makanan kaya zat gizi yang berfungsi membangun sel tubuh, yaitu...", options: ["Lemak", "Protein", "Karbohidrat", "Serat"], answer: 1 },
+      { topic: "Pahlawan Nasional", q: "Pahlawan nasional yang dijuluki Bapak Pendidikan Nasional dan mendirikan Taman Siswa adalah...", options: ["Cut Nyak Dien", "Ki Hajar Dewantara", "Pangeran Diponegoro", "R.A. Kartini"], answer: 1 },
+      { topic: "Sistem Pernapasan", q: "Otot berbentuk kubah di bawah paru-paru yang membantu proses pernapasan perut disebut...", options: ["Diafragma", "Epiglotis", "Faring", "Pleura"], answer: 0 },
+      { topic: "Pahlawan Nasional", q: "Pahlawan wanita asal Jepara yang memperjuangkan kesetaraan pendidikan bagi kaum perempuan adalah...", options: ["Dewi Sartika", "Martha Christina Tiahahu", "R.A. Kartini", "Nyi Ageng Serang"], answer: 2 },
+      { topic: "Gizi Seimbang", q: "Dalam panduan 'Isi Piringku', porsi setengah piring sebaiknya diisi oleh...", options: ["Makanan pokok & lauk", "Sayuran & buah-buahan", "Gula & garam", "Minyak & lemak"], answer: 1 },
+      { topic: "Sistem Pencernaan", q: "Organ pencernaan yang berfungsi menyerap kembali air dari sisa makanan sebelum menjadi feses adalah...", options: ["Hati", "Usus besar", "Pankreas", "Usus halus"], answer: 1 }
     ];
 
     let appConfig = {
-      settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
+      settings: { ...DEFAULT_SETTINGS },
       animals: JSON.parse(JSON.stringify(DEFAULT_ANIMALS)),
       quizzes: JSON.parse(JSON.stringify(DEFAULT_QUIZZES))
     };
 
-    function applyConfigToUI() {
-      document.getElementById("guideStarPts").textContent = `+${appConfig.settings.starPoints} poin`;
-      document.getElementById("guideMagPts").textContent = `+${appConfig.settings.magPoints} poin`;
-      document.getElementById("quizRewardBadge").textContent = `Benar: +${appConfig.settings.magPoints} & +1 Gerbong`;
+    function loadAppConfig() {
+      try {
+        const raw = localStorage.getItem(CONFIG_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.settings) appConfig.settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
+          if (Array.isArray(parsed.animals) && parsed.animals.length > 0) appConfig.animals = parsed.animals;
+          if (Array.isArray(parsed.quizzes) && parsed.quizzes.length > 0) appConfig.quizzes = parsed.quizzes;
+        }
+      } catch (e) {}
+      applyConfigToUI();
     }
 
     function saveConfigLocal() {
       try {
-        localStorage.setItem(LOCAL_CONFIG_KEY, JSON.stringify(appConfig));
+        localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(appConfig));
       } catch (e) {}
     }
 
-    function loadAppConfig() {
+    function applyConfigToUI() {
+      const magEl = document.getElementById("guideMagPts");
+      const starEl = document.getElementById("guideStarPts");
+      if (magEl) magEl.textContent = `+${appConfig.settings.magPoints} poin`;
+      if (starEl) starEl.textContent = `+${appConfig.settings.starPoints} poin`;
+    }
+
+    // =========================================================================
+    // 1B. SISTEM EFEK SUARA (WEB AUDIO API - SINTETIS TANPA MP3)
+    // =========================================================================
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+    }
+
+    function playTone(freq, type, duration, gainLevel, delay = 0) {
+      if (!soundEnabled || !audioCtx) return;
       try {
-        const raw = localStorage.getItem(LOCAL_CONFIG_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.animals) && Array.isArray(parsed.quizzes) && parsed.settings) {
-            appConfig = parsed;
-          }
-        }
+        const now = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(gainLevel, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
       } catch (e) {}
-      applyConfigToUI();
+    }
+
+    // Suara detak waktu berjalan ("tit-tit-tit")
+    function playTickSound(isUrgent = false) {
+      if (!soundEnabled || !audioCtx) return;
+      if (isUrgent) {
+        playTone(1040, "triangle", 0.055, 0.09, 0);
+        playTone(1040, "triangle", 0.055, 0.07, 0.16);
+      } else {
+        playTone(880, "sine", 0.045, 0.04, 0);
+      }
+    }
+
+    // Arpeggio ceria naik: C5 -> E5 -> G5
+    function playCorrectSound() {
+      playTone(523.25, "sine", 0.14, 0.12, 0);
+      playTone(659.25, "sine", 0.14, 0.12, 0.10);
+      playTone(783.99, "sine", 0.24, 0.14, 0.20);
+    }
+
+    // Nada turun lembut: 220Hz -> 165Hz
+    function playWrongSound() {
+      playTone(220, "sawtooth", 0.18, 0.06, 0);
+      playTone(165, "sawtooth", 0.26, 0.06, 0.14);
     }
 
     // =========================================================================
@@ -692,6 +757,7 @@
     let score = 0;
     let timeLeft = 180;
     let unlockedAnimals = [];
+    let lastUnlockedId = null;
     let usedQuizIndexes = [];
 
     let segments = [];
@@ -732,7 +798,84 @@
     }
 
     // =========================================================================
-    // 3. INISIALISASI PERMAINAN
+    // 3. PANEL SAMPING KOLEKSI SATWA (GRID 2x5 SELALU TERLIHAT)
+    // =========================================================================
+    function renderSideCollection() {
+      const grid = document.getElementById("sideCollectionGrid");
+      const total = appConfig.animals.length;
+      const count = unlockedAnimals.length;
+      const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+
+      document.getElementById("sideCount").textContent = count;
+      document.getElementById("sideProgressBadge").textContent = `${pct}%`;
+      document.getElementById("sideProgressBar").style.width = `${pct}%`;
+      grid.innerHTML = "";
+
+      appConfig.animals.forEach((a, idx) => {
+        const isUnlocked = unlockedAnimals.includes(a.id);
+        const isJustUnlocked = isUnlocked && lastUnlockedId === a.id;
+
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = isUnlocked
+          ? `relative rounded-2xl p-1.5 border-2 border-emerald-400 bg-white text-center shadow-sm hover:shadow-md hover:-translate-y-0.5 transition cursor-pointer flex flex-col ${isJustUnlocked ? "animate-pop-highlight" : ""}`
+          : "relative rounded-2xl p-1.5 border-2 border-slate-200 bg-slate-100/90 text-center cursor-default flex flex-col";
+
+        // Nomor urut kecil
+        const numBadge = document.createElement("span");
+        numBadge.className = isUnlocked
+          ? "absolute top-2 left-2 z-10 w-5 h-5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold flex items-center justify-center shadow"
+          : "absolute top-2 left-2 z-10 w-5 h-5 rounded-full bg-slate-400 text-white text-[10px] font-extrabold flex items-center justify-center";
+        numBadge.textContent = idx + 1;
+
+        // Tanda centang hijau jika sudah terbuka
+        if (isUnlocked) {
+          const check = document.createElement("span");
+          check.className = "absolute top-2 right-2 z-10 w-5 h-5 rounded-full bg-amber-400 border border-white text-emerald-950 text-[11px] font-extrabold flex items-center justify-center shadow";
+          check.textContent = "✓";
+          card.appendChild(check);
+        }
+
+        const imgBox = document.createElement("div");
+        imgBox.className = "w-full h-16 sm:h-20 rounded-xl overflow-hidden mb-1 bg-slate-200 relative";
+
+        const img = document.createElement("img");
+        img.className = "w-full h-full object-cover " + (isUnlocked ? "" : "locked-animal-img");
+        img.alt = isUnlocked ? a.name : "Terkunci";
+        img.onerror = () => { img.onerror = null; img.src = makeFallbackSvg(a.name, a.color); };
+        img.src = a.img || makeFallbackSvg(a.name, a.color);
+        imgBox.appendChild(img);
+
+        if (!isUnlocked) {
+          const qMark = document.createElement("div");
+          qMark.className = "absolute inset-0 flex items-center justify-center font-display text-2xl font-bold text-white drop-shadow";
+          qMark.textContent = "?";
+          imgBox.appendChild(qMark);
+        }
+
+        const title = document.createElement("div");
+        title.className = isUnlocked
+          ? "font-display font-bold text-[11px] sm:text-xs text-emerald-950 truncate leading-tight px-0.5"
+          : "font-display font-bold text-[11px] sm:text-xs text-slate-400 leading-tight";
+        title.textContent = isUnlocked ? a.name : "Terkunci";
+
+        card.appendChild(numBadge);
+        card.appendChild(imgBox);
+        card.appendChild(title);
+
+        if (isUnlocked) {
+          card.addEventListener("click", () => {
+            gamePaused = true;
+            showAnimalReward(a, false);
+          });
+        }
+
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 4. INISIALISASI PERMAINAN
     // =========================================================================
     function generateGrassDecor() {
       grassDecor = [];
@@ -752,6 +895,7 @@
       score = 0;
       timeLeft = Number(appConfig.settings.timerSec) || 180;
       unlockedAnimals = [];
+      lastUnlockedId = null;
       usedQuizIndexes = [];
       particles = [];
       floatingTexts = [];
@@ -773,6 +917,7 @@
       spawnMagnifier();
 
       updateHUD();
+      renderSideCollection();
       setToast("Cari 🔍 Kaca Pembesar untuk membuka potret Satwa Nusantara!");
       resizeCanvas();
 
@@ -824,7 +969,7 @@
       document.getElementById("hudTimer").textContent = formatTime(timeLeft);
 
       const timerBox = document.getElementById("timerBox");
-      if (timeLeft <= 20) {
+      if (timeLeft <= 10) {
         timerBox.classList.remove("bg-sky-50", "border-sky-200");
         timerBox.classList.add("bg-rose-100", "border-rose-400");
       } else {
@@ -852,7 +997,7 @@
     }
 
     // =========================================================================
-    // 4. GAME LOOP & PERGERAKAN
+    // 5. GAME LOOP & PERGERAKAN
     // =========================================================================
     function gameLoop(timestamp) {
       if (!gameRunning) return;
@@ -871,6 +1016,7 @@
           secondAccumulator -= 1000;
           timeLeft -= 1;
           updateHUD();
+          if (timeLeft > 0) playTickSound(timeLeft <= 10);
           if (timeLeft <= 0) {
             timeLeft = 0;
             updateHUD();
@@ -914,6 +1060,7 @@
       const targetX = head.x + direction.x;
       const targetY = head.y + direction.y;
 
+      // Tabrak pagar hutan -> waktu -5 detik & memantul aman
       if (targetX < 0 || targetX >= GRID_SIZE || targetY < 0 || targetY >= GRID_SIZE) {
         if (hitCooldown <= 0) {
           timeLeft = Math.max(1, timeLeft - 5);
@@ -929,6 +1076,7 @@
         return;
       }
 
+      // Tabrak gerbong sendiri
       const hitSelf = segments.length > 2 && segments.slice(1).some(s => s.x === targetX && s.y === targetY);
       if (hitSelf) {
         if (hitCooldown <= 0) {
@@ -948,6 +1096,7 @@
       }
       segments[0] = { x: targetX, y: targetY };
 
+      // Ambil Bintang (+10 poin cepat)
       const starIndex = stars.findIndex(st => st.x === targetX && st.y === targetY);
       if (starIndex !== -1) {
         const pts = Number(appConfig.settings.starPoints) || 10;
@@ -960,6 +1109,7 @@
         setToast(`⭐ Bintang diraih! +${pts} poin!`);
       }
 
+      // Ambil Kaca Pembesar (Soal IPAS)
       if (magnifier && magnifier.x === targetX && magnifier.y === targetY) {
         spawnParticles(targetX, targetY, "#38bdf8", 18);
         openQuizModal();
@@ -967,7 +1117,7 @@
     }
 
     // =========================================================================
-    // 5. RENDERING ARENA (GRID RUMPUT + TITIK-TITIK KOORDINAT HALUS)
+    // 6. RENDERING ARENA (GRID RUMPUT + TITIK-TITIK KOORDINAT HALUS)
     // =========================================================================
     function renderGame() {
       ctx.save();
@@ -990,7 +1140,7 @@
           ctx.strokeRect(px, py, tileSize, tileSize);
 
           // Titik-titik / node koordinat halus di atas setiap petak
-          ctx.fillStyle = "rgba(20, 83, 45, 0.25)";
+          ctx.fillStyle = "rgba(20, 83, 45, 0.26)";
           ctx.beginPath();
           ctx.arc(px + tileSize * 0.5, py + tileSize * 0.5, Math.max(1.8, tileSize * 0.05), 0, Math.PI * 2);
           ctx.fill();
@@ -1215,7 +1365,7 @@
     }
 
     // =========================================================================
-    // 6. KUIS IPAS & MODAL FOTO ASLI SATWA
+    // 7. KUIS IPAS & MODAL DETAIL SATWA
     // =========================================================================
     function getNextQuiz() {
       if (appConfig.quizzes.length === 0) return DEFAULT_QUIZZES[0];
@@ -1259,6 +1409,7 @@
           allBtns.forEach(b => b.disabled = true);
 
           if (idx === Number(quiz.answer)) {
+            playCorrectSound();
             btn.className = "w-full text-left px-4 py-3 rounded-2xl border-2 border-emerald-500 bg-emerald-200 font-bold text-emerald-950 flex items-center gap-3";
             feedback.className = "rounded-2xl p-3.5 border-2 border-emerald-300 bg-emerald-50 text-emerald-900 text-sm font-bold mb-3";
             feedback.innerHTML = `✅ <b>Benar sekali!</b> +${magPts} Poin &amp; +1 Gerbong Satwa!`;
@@ -1273,18 +1424,21 @@
             if (remaining.length > 0) {
               newAnimal = remaining[Math.floor(Math.random() * remaining.length)];
               unlockedAnimals.push(newAnimal.id);
+              lastUnlockedId = newAnimal.id;
             }
 
             updateHUD();
+            renderSideCollection();
             spawnMagnifier();
 
             btnContinue.textContent = newAnimal ? "Lihat Foto Satwa! 🐾" : "Lanjutkan Permainan ▶";
             btnContinue.onclick = () => {
               document.getElementById("quizModal").classList.add("hidden");
-              if (newAnimal) showAnimalReward(newAnimal);
+              if (newAnimal) showAnimalReward(newAnimal, true);
               else checkWinOrResume();
             };
           } else {
+            playWrongSound();
             btn.className = "w-full text-left px-4 py-3 rounded-2xl border-2 border-rose-500 bg-rose-100 font-bold text-rose-900 flex items-center gap-3";
             if (allBtns[quiz.answer]) {
               allBtns[quiz.answer].className = "w-full text-left px-4 py-3 rounded-2xl border-2 border-emerald-500 bg-emerald-100 font-bold text-emerald-950 flex items-center gap-3";
@@ -1311,7 +1465,9 @@
       document.getElementById("quizModal").classList.remove("hidden");
     }
 
-    function showAnimalReward(animal) {
+    function showAnimalReward(animal, isNew = true) {
+      document.getElementById("rewardBadgeTitle").textContent = isNew ? "🎉 Satwa Nusantara Terungkap!" : "📖 Detail Satwa Nusantara";
+      document.getElementById("btnCloseReward").textContent = isNew ? "Mantap! Lanjut Cari 🔍" : "Tutup Detail";
       const imgEl = document.getElementById("rewardImg");
       imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = makeFallbackSvg(animal.name, animal.color); };
       imgEl.src = animal.img || makeFallbackSvg(animal.name, animal.color);
@@ -1326,51 +1482,12 @@
         endGame("Semua 10 Satwa Ditemukan!");
       } else {
         gamePaused = false;
-        setToast(`Hebat! ${unlockedAnimals.length}/${appConfig.animals.length} Satwa ditemukan. Lanjutkan!`);
+        setToast(`Hebat! ${unlockedAnimals.length}/${appConfig.animals.length} Satwa terbuka di panel samping.`);
       }
     }
 
     // =========================================================================
-    // 7. ALBUM KOLEKSI 10 SATWA (FOTO ASLI)
-    // =========================================================================
-    function renderAlbum() {
-      const grid = document.getElementById("albumGrid");
-      document.getElementById("albumCount").textContent = unlockedAnimals.length;
-      grid.innerHTML = "";
-
-      appConfig.animals.forEach(a => {
-        const isUnlocked = unlockedAnimals.includes(a.id);
-        const card = document.createElement("div");
-        card.className = isUnlocked
-          ? "rounded-2xl p-2 border-2 border-emerald-300 bg-white text-center shadow-sm"
-          : "rounded-2xl p-2 border-2 border-slate-200 bg-slate-100 text-center";
-
-        const imgBox = document.createElement("div");
-        imgBox.className = "w-full h-24 rounded-xl overflow-hidden mb-1.5 bg-slate-200";
-        const img = document.createElement("img");
-        img.className = "w-full h-full object-cover " + (isUnlocked ? "" : "locked-animal");
-        img.alt = isUnlocked ? a.name : "Terkunci";
-        img.onerror = () => { img.onerror = null; img.src = makeFallbackSvg(a.name, a.color); };
-        img.src = a.img || makeFallbackSvg(a.name, a.color);
-        imgBox.appendChild(img);
-
-        const title = document.createElement("div");
-        title.className = "font-display font-bold text-xs text-emerald-950 truncate";
-        title.textContent = isUnlocked ? a.name : "???";
-
-        const region = document.createElement("div");
-        region.className = "text-[10px] font-bold " + (isUnlocked ? "text-amber-700" : "text-slate-400");
-        region.textContent = isUnlocked ? a.region : "Terkunci";
-
-        card.appendChild(imgBox);
-        card.appendChild(title);
-        card.appendChild(region);
-        grid.appendChild(card);
-      });
-    }
-
-    // =========================================================================
-    // 8. MODE EDIT GURU (PIN, FOTO & SATWA, SOAL, PENGATURAN, RESET RANK)
+    // 8. MODE EDIT GURU (PIN, SOAL, FOTO & SATWA, PENGATURAN, RESET RANK)
     // =========================================================================
     let draftConfig = null;
     let pendingResetClass = null;
@@ -1388,8 +1505,8 @@
       draftConfig = JSON.parse(JSON.stringify(appConfig));
       document.getElementById("teacherStatus").classList.add("hidden");
       document.getElementById("resetConfirmBox").classList.add("hidden");
-      renderTeacherAnimals();
       renderTeacherQuizzes();
+      renderTeacherAnimals();
       document.getElementById("setTimer").value = draftConfig.settings.timerSec;
       document.getElementById("setStarPts").value = draftConfig.settings.starPoints;
       document.getElementById("setMagPts").value = draftConfig.settings.magPoints;
@@ -1438,8 +1555,7 @@
           });
         });
 
-        const fileInput = fields.querySelector("[data-upload-idx]");
-        fileInput.addEventListener("change", (e) => {
+        fields.querySelector("[data-upload-idx]").addEventListener("change", (e) => {
           const file = e.target.files[0];
           if (!file) return;
           const reader = new FileReader();
@@ -1660,6 +1776,7 @@
     // =========================================================================
     function setDirection(dx, dy) {
       if (!gameRunning || gamePaused || gameOver) return;
+      initAudio();
       if (segments.length > 1 && dx === -direction.x && dy === -direction.y) return;
       nextDirection = { x: dx, y: dy };
     }
@@ -1668,13 +1785,8 @@
       btn.addEventListener("click", () => {
         selectedClass = btn.dataset.class;
         document.querySelectorAll(".class-btn").forEach(b => {
-          if (b === btn) {
-            b.classList.add("class-btn-active");
-            b.classList.remove("class-btn-idle");
-          } else {
-            b.classList.remove("class-btn-active");
-            b.classList.add("class-btn-idle");
-          }
+          b.classList.toggle("class-btn-active", b === btn);
+          b.classList.toggle("class-btn-idle", b !== btn);
         });
       });
     });
@@ -1720,6 +1832,7 @@
         errEl.classList.remove("hidden");
         return;
       }
+      initAudio();
       errEl.classList.add("hidden");
       playerName = nameVal;
       document.getElementById("startScreen").classList.add("hidden");
@@ -1727,30 +1840,30 @@
       initGame();
     });
 
+    document.getElementById("btnToggleSound").addEventListener("click", () => {
+      initAudio();
+      soundEnabled = !soundEnabled;
+      document.getElementById("soundIcon").textContent = soundEnabled ? "🔊" : "🔇";
+    });
+
+    document.getElementById("btnBackToMenu").addEventListener("click", () => {
+      gameRunning = false;
+      gamePaused = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      document.getElementById("gameScreen").classList.add("hidden");
+      document.getElementById("startScreen").classList.remove("hidden");
+    });
+
     document.getElementById("btnCloseReward").addEventListener("click", () => {
       document.getElementById("animalRewardModal").classList.add("hidden");
       checkWinOrResume();
     });
-    document.getElementById("btnAlbum").addEventListener("click", () => {
-      gamePaused = true;
-      renderAlbum();
-      document.getElementById("albumModal").classList.remove("hidden");
-    });
-    document.getElementById("btnCloseAlbum").addEventListener("click", () => {
-      document.getElementById("albumModal").classList.add("hidden");
-      if (document.getElementById("quizModal").classList.contains("hidden") &&
-          document.getElementById("animalRewardModal").classList.contains("hidden")) {
-        gamePaused = false;
-      }
-    });
 
     function setLbClassButtons(activeCls) {
       document.querySelectorAll(".lb-class-btn").forEach(b => {
-        if (b.dataset.lbClass === activeCls) {
-          b.className = "lb-class-btn class-btn-active py-2 rounded-xl border-2 font-display font-bold text-sm cursor-pointer";
-        } else {
-          b.className = "lb-class-btn class-btn-idle py-2 rounded-xl border-2 font-display font-bold text-sm cursor-pointer";
-        }
+        b.className = b.dataset.lbClass === activeCls
+          ? "lb-class-btn class-btn-active py-2 rounded-xl border-2 font-display font-bold text-sm cursor-pointer"
+          : "lb-class-btn class-btn-idle py-2 rounded-xl border-2 font-display font-bold text-sm cursor-pointer";
       });
       document.getElementById("lbRoomLabel").textContent = activeCls;
     }
@@ -1776,8 +1889,7 @@
       document.getElementById("leaderboardModal").classList.add("hidden");
       if (gameRunning &&
           document.getElementById("quizModal").classList.contains("hidden") &&
-          document.getElementById("animalRewardModal").classList.contains("hidden") &&
-          document.getElementById("albumModal").classList.contains("hidden")) {
+          document.getElementById("animalRewardModal").classList.contains("hidden")) {
         gamePaused = false;
       }
     });
@@ -1817,8 +1929,8 @@
           b.classList.toggle("tab-active", b === btn);
           b.classList.toggle("tab-idle", b !== btn);
         });
-        document.getElementById("tabAnimals").classList.toggle("hidden", tab !== "animals");
         document.getElementById("tabQuizzes").classList.toggle("hidden", tab !== "quizzes");
+        document.getElementById("tabAnimals").classList.toggle("hidden", tab !== "animals");
         document.getElementById("tabSettings").classList.toggle("hidden", tab !== "settings");
         document.getElementById("tabResetRank").classList.toggle("hidden", tab !== "resetrank");
       });
@@ -1834,7 +1946,6 @@
       renderTeacherQuizzes();
     });
 
-    // Tab Reset Rank per kelas (dengan konfirmasi inline tanpa confirm())
     document.querySelectorAll(".btn-reset-rank").forEach(btn => {
       btn.addEventListener("click", () => {
         pendingResetClass = btn.dataset.resetClass;
@@ -1872,6 +1983,7 @@
       appConfig = JSON.parse(JSON.stringify(draftConfig));
       saveConfigLocal();
       applyConfigToUI();
+      if (gameRunning) renderSideCollection();
       showTeacherStatus("✅ Semua perubahan berhasil disimpan di localStorage & langsung aktif!");
     });
 
@@ -1881,8 +1993,8 @@
         animals: JSON.parse(JSON.stringify(DEFAULT_ANIMALS)),
         quizzes: JSON.parse(JSON.stringify(DEFAULT_QUIZZES))
       };
-      renderTeacherAnimals();
       renderTeacherQuizzes();
+      renderTeacherAnimals();
       document.getElementById("setTimer").value = draftConfig.settings.timerSec;
       document.getElementById("setStarPts").value = draftConfig.settings.starPoints;
       document.getElementById("setMagPts").value = draftConfig.settings.magPoints;
